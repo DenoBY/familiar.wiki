@@ -14,7 +14,7 @@ in the repo under `config/` and is **optional**: the kittens run on any kitty.
 <!-- SCREENSHOT img/terminal.png
   Стенд:    не нужен (обычное окно)
   Запуск:   рабочая kitty с familiar enable --all
-  Окно:     ~120x35 ячеек
+  Окно:     150×45 ячеек
   Клавиши:  Cmd+D и Cmd+Shift+D — пара сплитов; открыть 2-3 таба (Cmd+T)
   В кадре:  скруглённые powerline-табы сверху, сплиты, палитра ghostty, JetBrains Mono
 -->

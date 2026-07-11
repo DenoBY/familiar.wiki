@@ -77,7 +77,7 @@ Inside that window:
 
 ### Screenshot checklist
 
-Window ≈ 120×35 cells (the preview shot wants ~120×45), default `ghostty`
+Window ≈ 150×45 cells, default `ghostty`
 theme unless stated. Save into `img/` of this wiki; the exact frame for each
 file is described in an HTML comment right above its placeholder on the page:
 

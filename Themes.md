@@ -10,7 +10,7 @@ palette) and **darcula** (the official JetBrains scheme).
   Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
   Подготовка: familiar enable --all --theme darcula → перезапустить kitty
   Запуск:   CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude /Applications/kitty.app/Contents/MacOS/kitty --detach -d /tmp/familiar-demo/repo
-  Окно:     ~120x35 ячеек
+  Окно:     150×45 ячеек
   Клавиши:  Cmd+Shift+R → sundial/core.py (тот же кадр, что review.png, но в darcula)
   В кадре:  палитра Darcula в терминале и подсветке диффа
   После:    вернуть familiar enable --all (тема ghostty) + перезапуск kitty

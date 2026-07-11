@@ -9,7 +9,7 @@ right, a **unified diff** with **syntax highlighting**, live as you navigate.
 <!-- SCREENSHOT img/review.png
   Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
   Запуск:   CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude /Applications/kitty.app/Contents/MacOS/kitty --detach -d /tmp/familiar-demo/repo
-  Окно:     ~120x35 ячеек, тема ghostty
+  Окно:     150×45 ячеек, тема ghostty
   Клавиши:  Cmd+Shift+R → выбрать sundial/core.py → `a` до режима «весь файл»
   В кадре:  слева дерево со всеми статусами (utils.py staged, core.py/test_core.py modified,
             app.py renamed, Unversioned Files с notify.py) и статистикой +/−;

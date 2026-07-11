@@ -14,7 +14,7 @@ a branch graph, and a details panel are added.
 <!-- SCREENSHOT img/log.png
   Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
   Запуск:   CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude /Applications/kitty.app/Contents/MacOS/kitty --detach -d /tmp/familiar-demo/repo
-  Окно:     ~120x35 ячеек, тема ghostty
+  Окно:     150×45 ячеек, тема ghostty
   Клавиши:  Cmd+Shift+L → `a` (все ветки) → `i` (панель подробностей)
   В кадре:  граф с merge-ромбом feature/moon-phase и незасли́той веткой feature/timezones,
             метки веток, справа панель с полным сообщением/автором/датой

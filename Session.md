@@ -8,7 +8,7 @@ browsing and managing Claude Code sessions — right from the terminal, on a hot
 <!-- SCREENSHOT img/session-list.png
   Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
   Запуск:   CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude /Applications/kitty.app/Contents/MacOS/kitty --detach -d /tmp/familiar-demo/repo
-  Окно:     ~120x35 ячеек, тема ghostty
+  Окно:     150×45 ячеек, тема ghostty
   Клавиши:  Cmd+Shift+S → Enter на проекте repo
   В кадре:  «Fix sunset rounding bug» busy (зелёный), «How does hour_angle…» waiting (жёлтый),
             ◆ фоновый агент bg busy, «release checklist» (custom-заголовок)
@@ -26,7 +26,7 @@ The three screens — a project's sessions, the projects list, and the conversat
 
 <!-- SCREENSHOT img/session-preview.png
   Стенд/Запуск: как выше
-  Окно:     повыше, ~120x45 — превью богатой сессии должно влезть целиком
+  Окно:     150×45 ячеек
   Клавиши:  Cmd+Shift+S → Enter на repo → `p` на «Fix sunset rounding bug» → `g` в начало
   В кадре:  плашка промпта, сводка «Searched for 1 pattern, read 1 file»,
             Update(tests/test_core.py) с зелёным diff, красный Error у Bash(unittest),

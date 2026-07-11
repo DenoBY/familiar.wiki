@@ -13,7 +13,7 @@ standard library plus a bundled Pygments — nothing to install. macOS only.
 <!-- SCREENSHOT img/preview.gif
   Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
   Запуск:   CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude /Applications/kitty.app/Contents/MacOS/kitty --detach -d /tmp/familiar-demo/repo
-  Окно:     ~120x35 ячеек, тема ghostty
+  Окно:     150×45 ячеек, тема ghostty
   Что снять: запись экрана (Cmd+Shift+5) → gif; тур по порядку:
     1) Cmd+Shift+S — проекты → Enter на repo → превью «Fix sunset rounding bug», прокрутить
     2) Esc до выхода, Cmd+Shift+R — дерево + дифф core.py, переключить `a`
