@@ -4,7 +4,7 @@ A theme recolors both the terminal palette and the syntax highlighting inside
 the kittens. Two ship with familiar: **ghostty** (the default — Ghostty's dark
 palette) and **darcula** (the official JetBrains scheme).
 
-The same review frame in both — **ghostty** on the left, **darcula** on the right:
+The same review frame in both (ghostty is the default):
 
 <!-- SCREENSHOT img/darcula.png (ghostty-сторона — общий img/review.png со страницы Review)
   Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
@@ -15,7 +15,9 @@ The same review frame in both — **ghostty** on the left, **darcula** on the ri
   В кадре:  палитра Darcula в терминале и подсветке диффа
   После:    вернуть familiar enable --all (тема ghostty) + перезапуск kitty
 -->
-<img src="img/review.png" width="49%" alt="review in the ghostty theme"> <img src="img/darcula.png" width="49%" alt="review in the darcula theme">
+| ghostty | darcula |
+|:-:|:-:|
+| ![review in the ghostty theme](img/review.png) | ![review in the darcula theme](img/darcula.png) |
 
 ## Switching
 
