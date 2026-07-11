@@ -6,8 +6,8 @@ selected commit, its changes in a two-pane view (file tree + unified diff), like
 [review](Review), with syntax highlighting, search, and copy to the clipboard for
 pasting into a Claude prompt.
 
-The two-pane diff mechanics are the same base class as review; here a commit list screen,
-a branch graph, and a details panel are added.
+All branches (`a`) with the branch graph — a merged feature and an unmerged one —
+colored ref labels, and the details panel (`i`) with the full message and author:
 
 <!-- SCREENSHOT img/log.png
   Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
@@ -18,6 +18,9 @@ a branch graph, and a details panel are added.
             метки веток, справа панель с полным сообщением/автором/датой
 -->
 ![log — commit list with a branch graph and details panel](img/log.png)
+
+The two-pane diff mechanics are the same base class as review; here a commit list screen,
+a branch graph, and a details panel are added.
 
 ## What it can do
 

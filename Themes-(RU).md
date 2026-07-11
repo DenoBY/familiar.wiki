@@ -4,8 +4,12 @@
 В комплекте две: **ghostty** (по умолчанию — тёмная палитра Ghostty) и
 **darcula** (официальная схема JetBrains).
 
-<!-- SCREENSHOT: та же картинка, что на Themes (общая) -->
-![review в теме darcula](img/darcula.png)
+Один и тот же кадр review в обеих:
+
+<!-- SCREENSHOT: те же картинки, что на Themes (общие) -->
+| ghostty (по умолчанию) | darcula |
+|---|---|
+| ![review в теме ghostty](img/review.png) | ![review в теме darcula](img/darcula.png) |
 
 ## Переключение
 

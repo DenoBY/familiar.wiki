@@ -4,6 +4,10 @@ A kitten for [kitty](https://sw.kovidgoyal.net/kitty/): a two-pane overlay for
 reviewing uncommitted git changes. On the left, a tree of changed files; on the
 right, a **unified diff** with **syntax highlighting**, live as you navigate.
 
+The tree shows every kind of change at once — staged, modified, renamed and
+untracked files — with per-file `+/−` stats; in the diff, the words that actually
+changed within a line are highlighted brighter (word-diff):
+
 <!-- SCREENSHOT img/review.png
   Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
   Запуск:   CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude /Applications/kitty.app/Contents/MacOS/kitty --detach -d /tmp/familiar-demo/repo
@@ -15,7 +19,8 @@ right, a **unified diff** with **syntax highlighting**, live as you navigate.
 -->
 ![review — a full-file diff with syntax highlighting](img/review.png)
 
-Two view modes — the whole file, or just the changed hunks:
+`a` toggles the view — the whole file, or just the changed hunks with unchanged
+context collapsed into `┈` separators (click one to reveal the hidden lines):
 
 <!-- SCREENSHOT img/review-hunks.png
   Стенд/Запуск: как выше
