@@ -1,4 +1,4 @@
-English · [Русский](Log-ru)
+English · [Русский](Log-(RU))
 
 Kitten for [kitty](https://sw.kovidgoyal.net/kitty/): a git history overlay —
 a commit list screen (current branch or all branches, with a branch graph) and, for the

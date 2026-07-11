@@ -1,4 +1,4 @@
-English · [Русский](Review-ru)
+English · [Русский](Review-(RU))
 
 A kitten for [kitty](https://sw.kovidgoyal.net/kitty/): a two-pane overlay for
 reviewing uncommitted git changes. On the left, a tree of changed files; on the

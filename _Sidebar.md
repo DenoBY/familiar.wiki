@@ -14,12 +14,12 @@
 
 **Русский**
 
-- [Главная](Home-ru)
-- [Установка](Installation-ru)
+- [Главная](Home-(RU))
+- [Установка](Installation-(RU))
 - Киты
-  - [session](Session-ru)
-  - [review](Review-ru)
-  - [log](Log-ru)
-- [Конфиг терминала](Terminal-Config-ru)
-- [Темы](Themes-ru)
-- [Разработка](Development-ru)
+  - [session](Session-(RU))
+  - [review](Review-(RU))
+  - [log](Log-(RU))
+- [Конфиг терминала](Terminal-Config-(RU))
+- [Темы](Themes-(RU))
+- [Разработка](Development-(RU))

@@ -1,4 +1,4 @@
-English · [Русский](Home-ru)
+English · [Русский](Home-(RU))
 
 Keyboard-driven overlays for the [kitty](https://sw.kovidgoyal.net/kitty/)
 terminal, built around a Claude Code workflow — a session manager for your AI

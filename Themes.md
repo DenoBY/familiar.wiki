@@ -1,4 +1,4 @@
-English · [Русский](Themes-ru)
+English · [Русский](Themes-(RU))
 
 A theme recolors both the terminal palette and the syntax highlighting inside
 the kittens. Two ship with familiar: **ghostty** (the default — Ghostty's dark

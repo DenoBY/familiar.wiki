@@ -1,30 +1,38 @@
-English · [Русский](Session-ru)
+English · [Русский](Session-(RU))
 
 Kitten for [kitty](https://sw.kovidgoyal.net/kitty/): a full-screen overlay for
 browsing and managing Claude Code sessions — right from the terminal, on a hotkey.
 
-<!-- SCREENSHOT img/session-list.png
+It opens on the projects screen — every project from `~/.claude/projects` with its
+session count and live activity; the current one (by window `cwd`) is marked `(here)`:
+
+<!-- SCREENSHOT img/session-projects.png
   Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
   Запуск:   CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude /Applications/kitty.app/Contents/MacOS/kitty --detach -d /tmp/familiar-demo/repo
   Окно:     150×45 ячеек, тема ghostty
+  Клавиши:  Cmd+Shift+S (экран проектов)
+  В кадре:  3 проекта — repo с пометкой (here) и «3 active», aurora, vega
+-->
+![session — projects list](img/session-projects.png)
+
+`Enter` opens the project's sessions. Running ones show their real status — `busy`
+(green), `waiting` (yellow), `◆ bg busy` for a background agent — plus the git
+branch and message count; a renamed session keeps its custom title:
+
+<!-- SCREENSHOT img/session-list.png
+  Стенд/Запуск: как выше
   Клавиши:  Cmd+Shift+S → Enter на проекте repo
   В кадре:  «Fix sunset rounding bug» busy (зелёный), «How does hour_angle…» waiting (жёлтый),
             ◆ фоновый агент bg busy, «release checklist» (custom-заголовок)
 -->
 ![session — a project's session list with live status](img/session-list.png)
 
-The three screens — a project's sessions, the projects list, and the conversation preview:
-
-<!-- SCREENSHOT img/session-projects.png
-  Стенд/Запуск: как выше
-  Клавиши:  Cmd+Shift+S (экран проектов)
-  В кадре:  3 проекта — repo с пометкой (here) и «3 active», aurora, vega
--->
-![session — projects list](img/session-projects.png)
+`p` (or `→`) previews the conversation as a Claude Code-style transcript: the
+prompt, tool calls with their output, file edits as coloured diffs, errors in red,
+markdown answers with highlighted code:
 
 <!-- SCREENSHOT img/session-preview.png
   Стенд/Запуск: как выше
-  Окно:     150×45 ячеек
   Клавиши:  Cmd+Shift+S → Enter на repo → `p` на «Fix sunset rounding bug» → `g` в начало
   В кадре:  плашка промпта, сводка «Searched for 1 pattern, read 1 file»,
             Update(tests/test_core.py) с зелёным diff, красный Error у Bash(unittest),

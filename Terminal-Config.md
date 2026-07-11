@@ -1,4 +1,4 @@
-English · [Русский](Terminal-Config-ru)
+English · [Русский](Terminal-Config-(RU))
 
 A real, working [kitty](https://sw.kovidgoyal.net/kitty/) configuration — macOS.
 A Ghostty-flavoured look, Ghostty-style splits and rounded powerline tabs, and

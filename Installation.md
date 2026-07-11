@@ -1,4 +1,4 @@
-English · [Русский](Installation-ru)
+English · [Русский](Installation-(RU))
 
 The `familiar` helper wires everything into kitty for you: it writes an
 `include` into your `kitty.conf` and generates the kitten maps with **absolute**
