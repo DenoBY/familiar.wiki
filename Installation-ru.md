@@ -1,5 +1,3 @@
-# Установка
-
 [English](Installation) · Русский
 
 Хелпер `familiar` сам всё подключает: пишет `include` в твой `kitty.conf` и

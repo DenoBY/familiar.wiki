@@ -1,5 +1,3 @@
-# review
-
 English · [Русский](Review-ru)
 
 A kitten for [kitty](https://sw.kovidgoyal.net/kitty/): a two-pane overlay for

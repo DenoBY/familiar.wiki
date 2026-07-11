@@ -1,5 +1,3 @@
-# log
-
 English · [Русский](Log-ru)
 
 Kitten for [kitty](https://sw.kovidgoyal.net/kitty/): a git history overlay —

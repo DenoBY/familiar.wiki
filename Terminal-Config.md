@@ -1,5 +1,3 @@
-# Terminal config
-
 English · [Русский](Terminal-Config-ru)
 
 A real, working [kitty](https://sw.kovidgoyal.net/kitty/) configuration — macOS.

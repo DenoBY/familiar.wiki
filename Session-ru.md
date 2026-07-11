@@ -1,5 +1,3 @@
-# session
-
 [English](Session) · Русский
 
 Kitten для [kitty](https://sw.kovidgoyal.net/kitty/): полноэкранный оверлей для

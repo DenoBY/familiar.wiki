@@ -1,5 +1,3 @@
-# Installation
-
 English · [Русский](Installation-ru)
 
 The `familiar` helper wires everything into kitty for you: it writes an

@@ -1,5 +1,3 @@
-# Themes
-
 English · [Русский](Themes-ru)
 
 A theme recolors both the terminal palette and the syntax highlighting inside

@@ -1,5 +1,3 @@
-# Разработка
-
 [English](Development) · Русский
 
 ## Доработка familiar
@@ -74,22 +72,3 @@ CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude \
 - `Cmd+Shift+L` — **log**: ~18 коммитов, merge `--no-ff` ветки
   `feature/moon-phase` и незасли́тая `feature/timezones` (`a` — все ветки,
   `i` — панель подробностей).
-
-### Чек-лист скриншотов
-
-Окно ≈ 150×45 ячеек, тема по умолчанию `ghostty`, если не
-сказано иное. Складывать в `img/` этой wiki; точный кадр каждого файла описан в
-HTML-комментарии прямо над его плейсхолдером на странице:
-
-| Файл | Страница | Кадр |
-|---|---|---|
-| `img/preview.gif` | Home | записанный тур: session → review → log |
-| `img/session-projects.png` | Session | список проектов, `repo` с пометкой `(here)`, 3 active |
-| `img/session-list.png` | Session | сессии с busy / waiting / `◆` bg / custom-заголовком |
-| `img/session-preview.png` | Session | богатый транскрипт с начала (`g`) |
-| `img/review.png` | Review | полнофайловый дифф `core.py`, виден word-diff, полное дерево |
-| `img/review-hunks.png` | Review | тот же файл, режим «только hunk'и» |
-| `img/review-goto.png` | Review | после ⌥-клика по `normalize_degrees` → `utils.py` |
-| `img/log.png` | Log | все ветки + панель подробностей, merge-ромб в графе |
-| `img/terminal.png` | Terminal-Config | боевая kitty со сплитами и «пилюлями»-табами |
-| `img/darcula.png` | Themes | кадр review в теме darcula |

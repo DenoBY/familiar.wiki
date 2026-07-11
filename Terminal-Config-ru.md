@@ -1,5 +1,3 @@
-# Конфиг терминала
-
 [English](Terminal-Config) · Русский
 
 Мой рабочий, живой конфиг [kitty](https://sw.kovidgoyal.net/kitty/) — macOS.

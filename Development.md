@@ -1,5 +1,3 @@
-# Development
-
 English · [Русский](Development-ru)
 
 ## Hacking on familiar
@@ -74,22 +72,3 @@ Inside that window:
 - `Cmd+Shift+L` — **log**: ~18 commits, a `--no-ff` merge of
   `feature/moon-phase`, and an unmerged `feature/timezones` (press `a` for all
   branches, `i` for the details panel).
-
-### Screenshot checklist
-
-Window ≈ 150×45 cells, default `ghostty`
-theme unless stated. Save into `img/` of this wiki; the exact frame for each
-file is described in an HTML comment right above its placeholder on the page:
-
-| File | Page | Frame |
-|---|---|---|
-| `img/preview.gif` | Home | screen-recorded tour: session → review → log |
-| `img/session-projects.png` | Session | projects list, `repo` marked `(here)`, 3 active |
-| `img/session-list.png` | Session | sessions with busy / waiting / `◆` bg / custom title |
-| `img/session-preview.png` | Session | rich transcript from the top (`g`) |
-| `img/review.png` | Review | full-file diff of `core.py`, word-diff visible, full tree |
-| `img/review-hunks.png` | Review | same file, hunks-only mode |
-| `img/review-goto.png` | Review | after ⌥-click on `normalize_degrees` → `utils.py` |
-| `img/log.png` | Log | all branches + details panel, merge diamond in the graph |
-| `img/terminal.png` | Terminal-Config | real kitty with splits and pill tabs |
-| `img/darcula.png` | Themes | the review frame in the darcula theme |

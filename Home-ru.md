@@ -1,5 +1,3 @@
-# familiar
-
 [English](Home) · Русский
 
 Клавиатурные оверлеи для терминала [kitty](https://sw.kovidgoyal.net/kitty/),

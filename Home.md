@@ -1,5 +1,3 @@
-# familiar
-
 English · [Русский](Home-ru)
 
 Keyboard-driven overlays for the [kitty](https://sw.kovidgoyal.net/kitty/)

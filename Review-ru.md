@@ -1,5 +1,3 @@
-# review
-
 [English](Review) · Русский
 
 Kitten для [kitty](https://sw.kovidgoyal.net/kitty/): двухпанельный оверлей для ревью
