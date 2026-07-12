@@ -100,13 +100,18 @@ lists them (`1`–`9` or click to choose).
 -->
 ![review — go to definition jumped into an unchanged file](img/review-goto.png)
 
-Resolution is context-aware: `obj.name` prefers methods, `name(` prefers
-declarations, and imported names are resolved to the exact file via the current
-file's imports (Python `from a.b import x` / relative `.`/`..`; JS/TS
+Resolution is context-aware: `obj.name`, `$this->name` and `Class::name`
+prefer methods (`?->`, `static::` and Ruby `Foo::Bar` are understood too),
+`name(` prefers declarations. `self`/`$this`/`static` methods are looked up in
+the current file first. Imported names are resolved to the exact file via the
+current file's imports (Python `from a.b import x` / relative `.`/`..`; JS/TS
 `import`/`require` with extension and `index` resolution; PHP `use` via composer
-PSR-4; Go package symbols via `go.mod`). Everything else falls back to a
-repo-wide `git grep`, new untracked files included — no index or language server
-needed.
+PSR-4, incl. `enum`; Go package symbols via `go.mod`) — and so are receivers: a
+call through an imported class or module (`Order::create()`, `mod.func()`,
+`Api.get()`) jumps straight into its file. Everything else falls back to
+`git grep` over the source files of the click's language (then all source
+files), new untracked files included — no index or language server needed, fast
+even on large repos.
 
 ⌘-click is not possible: the terminal mouse protocol carries only
 Shift/Alt/Ctrl, never Cmd, so the trigger is ⌥-click. The pointer turns into a
