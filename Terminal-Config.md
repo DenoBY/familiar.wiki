@@ -25,9 +25,10 @@ in the repo under `config/` and is **optional**: the kittens run on any kitty.
 - **Font** — JetBrains Mono 12.
 - **Tabs** — top, rounded powerline "pill" style (`tabs.conf`). Titles are
   capped at 30 cells; a tab running Claude Code (kitty detects it by the `✳ `
-  the CLI puts in the window title) shows `project❘topic` instead, a red 🔔
-  marks a background tab whose bell rang, and a task progress percent is shown
-  when the program reports one (OSC 9;4).
+  the CLI puts in the window title) shows `project❘topic` instead. A red 🔔
+  marks a background tab whose bell rang (Claude waits for an answer or
+  finished), a yellow ✳ — a background tab with new output since you last
+  looked (the agent is working); both clear when you focus the tab.
 - **Splits** — Ghostty-style panes (`splits.conf`).
 - **Titlebar** — tinted to the terminal background (macOS).
 
@@ -74,7 +75,7 @@ hubs (`kitty.conf`, `terminal.conf`) stay at the root.
 | `look/ghostty.conf` | The look: Ghostty's default dark palette + JetBrains Mono 12 + macOS titlebar tinted to background. **Needs the font installed.** |
 | `keys/russian-ctrl.conf` | Remaps `Ctrl+<Cyrillic>` to the same control code as the Latin key, by physical ЙЦУКЕН→QWERTY position — so `Ctrl+C/V/…` keep working while typing Russian. |
 | `keys/splits.conf` | Ghostty-style panes: `Cmd+D` / `Cmd+Shift+D` split, `Cmd+Shift+arrows` move focus, `Cmd+Shift+Enter` zoom (stack), `Cmd+W` close pane, `Cmd+Shift+W` close tab. |
-| `look/tabs.conf` | Top rounded powerline "pill" tabs + colors, `Cmd+1…9` go to tab. Titles capped at 30 cells; a Claude Code tab (title starts with `✳`) renders as `project❘topic`; 🔔 and progress-% indicators. |
+| `look/tabs.conf` | Top rounded powerline "pill" tabs + colors, `Cmd+1…9` go to tab. Titles capped at 30 cells; a Claude Code tab (title starts with `✳`) renders as `project❘topic`; background-tab indicators: 🔔 bell, yellow ✳ new output. |
 | `look/darcula.conf` | Optional JetBrains Darcula theme (`familiar enable --theme darcula`). Loaded **after** `ghostty.conf` and `tabs.conf`, so it overrides their colors (terminal palette and tab bar); the font, the titlebar and the pill shape of the tabs stay. |
 
 Note: `clear_all_shortcuts` wipes **all** of kitty's built-in shortcuts,
