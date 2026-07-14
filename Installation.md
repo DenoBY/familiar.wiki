@@ -49,6 +49,22 @@ Pick how much to wire in:
 Cyrillic key duplicates (`S→ы`, `R→к`, `L→д`) for the Russian layout are
 generated automatically.
 
+## Updating
+
+When a new release is tagged, a kitten lets you know: once a day it checks
+GitHub in the background and shows a one-time footer hint —
+`familiar X.Y.Z is out — brew upgrade familiar`. `familiar status` also prints
+the installed and the latest available version. Then:
+
+```sh
+brew update && brew upgrade denoby/familiar/familiar   # Homebrew
+git pull                                               # clone
+```
+
+No re-`enable` needed: the wired paths are stable across upgrades. Set
+`FAMILIAR_UPDATE_CHECK=0` in the environment to disable both the daily check
+and the hint.
+
 ## Uninstall / rollback
 
 `familiar` only ever adds a fenced block to your `kitty.conf` and writes a
