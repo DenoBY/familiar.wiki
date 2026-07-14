@@ -80,7 +80,8 @@ overlay.
 | `g` | branch graph on/off |
 | `i` | details panel on/off |
 | `/` | filter by subject / hash / author |
-| `q` `Esc` | quit |
+| `Esc` | clear the applied filter |
+| `q` `⌃c` | quit |
 
 **Commit file tree** (`Enter`/`→` from the list)
 

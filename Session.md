@@ -124,8 +124,8 @@ project / resume the session).
 | `p` | sessions | preview conversation (same as `→`) |
 | `r` | sessions | rename session |
 | `/` | both | search (filter) the list |
-| `Esc` | both | back (or clear the filter) |
-| `q` | both | quit |
+| `Esc` | both | back (or clear the filter); does not quit |
+| `q` `⌃c` | both | quit |
 
 **Preview**
 

@@ -162,7 +162,8 @@ again to fold/unfold; click a diff line to place the cursor,
 | `r` | rescan changes (refresh) |
 | `u` | show/hide noisy folders (`.idea`, `node_modules`, `__pycache__`, …) |
 | `f` | filter the tree by file name |
-| `q` `Esc` | quit |
+| `Esc` | clear the applied filter |
+| `q` `⌃c` | quit |
 
 **Diff focus** (`→`/`Tab` from the tree; `←`/`Tab`/`Esc` — back to the tree)
 

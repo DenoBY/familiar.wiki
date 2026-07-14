@@ -14,8 +14,8 @@ standard library plus a bundled Pygments — nothing to install. macOS only.
   Окно:     150×45 ячеек, тема ghostty
   Что снять: запись экрана (Cmd+Shift+5) → gif; тур по порядку:
     1) Cmd+Shift+S — проекты → Enter на repo → превью «Fix sunset rounding bug», прокрутить
-    2) Esc до выхода, Cmd+Shift+R — дерево + дифф core.py, переключить `a`
-    3) Esc, Cmd+Shift+L — список коммитов, нажать `a` (все ветки) и `i` (панель)
+    2) Esc назад до проектов, q — выход, Cmd+Shift+R — дерево + дифф core.py, переключить `a`
+    3) q — выход, Cmd+Shift+L — список коммитов, нажать `a` (все ветки) и `i` (панель)
   Конвертация: ffmpeg -i tour.mov -vf "fps=10,scale=960:-1" preview.gif (держать < 10 МБ)
 -->
 ![familiar — a quick tour of the overlays](img/preview.gif)
