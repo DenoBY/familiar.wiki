@@ -70,8 +70,9 @@ Plus a third view (`v`) — **final code**, the way an IDE shows it: the whole f
   moving the selection.
 - **Comments → markdown** — you comment on lines right in the diff (multi-line: `Shift+Enter`);
   pressing `w` collects all comments into markdown, copies them to the clipboard to feed
-  back to Claude ("here are the comments, fix them") and clears them. Closes the
-  review → edit loop.
+  back to Claude ("here are the comments, fix them") and clears them. `s` skips the
+  clipboard: it closes the overlay and pastes the comments straight into the window
+  underneath — usually the Claude prompt. Closes the review → edit loop.
 - **Refresh** (`r`) — rescan changes without reopening the overlay (handy while Claude
   is still editing files).
 - **Open in editor** (`e`) — open the current file at the visible line. The editor is chosen
@@ -162,7 +163,7 @@ again to fold/unfold; click a diff line to place the cursor,
 | `r` | rescan changes (refresh) |
 | `u` | show/hide noisy folders (`.idea`, `node_modules`, `__pycache__`, …) |
 | `f` | filter the tree by file name |
-| `Esc` | clear the applied filter |
+| `Esc` | clear the applied filter; with no filter — ask to close the overlay |
 | `q` `⌃c` | quit |
 
 **Diff focus** (`→`/`Tab` from the tree; `←`/`Tab`/`Esc` — back to the tree)
@@ -175,6 +176,7 @@ again to fold/unfold; click a diff line to place the cursor,
 | `Enter` / `c` | comment on the line under the cursor (empty — delete one) |
 | `{` / `}` | jump to the previous / next comment (`●`) |
 | `w` | collect all comments into markdown, copy to the clipboard and clear them |
+| `s` | collect the comments the same way, close the overlay and paste them into the window underneath |
 | `x` | delete all comments |
 | `[` / `]` | previous / next change |
 | `d` | go to the definition of the selected word (also ⌥-click a symbol) |
@@ -202,6 +204,11 @@ again to fold/unfold; click a diff line to place the cursor,
 | `⌘c` | copy: in the tree — `@path` of the file/folder, in the diff — the selection / line under the cursor |
 | `⌘shift+c` | copy `@path#L42` (in the tree — `@path`) |
 | `e` | open the file in the project IDE (`.idea`/`.vscode`/`.cursor`/`.zed`) or `$EDITOR` |
+
+`Esc` at the bottom of the cascade (the tree, no filter applied) doesn't close the
+overlay silently: a centered kitty-style dialog asks first — `y` / `Enter` / a click
+on **Yes** closes, `n` / `Esc` / **No** keeps it open, `←`/`→`/`Tab` switch the
+buttons. `q` and `⌃c` quit at once, dialog or not.
 
 File statuses (colored as in an IDE): `A` added — green, `M` modified — blue,
 `D` deleted — red, `R` renamed — cyan, `?` untracked (new, not yet in git) —
@@ -241,6 +248,11 @@ never staged by `+` while hidden.
    ```
 
 5. Paste (`Cmd+V`) into the Claude chat: "here are the review comments, fix them."
+
+`s` does steps 4–5 in one go: the overlay closes and the comments are pasted straight
+into the window it was opened over — where Claude is usually waiting. The paste is
+bracketed, so a multi-line review lands as one block instead of being submitted line
+by line.
 
 ### Paths and lines
 

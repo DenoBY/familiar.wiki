@@ -80,7 +80,7 @@ overlay.
 | `g` | branch graph on/off |
 | `i` | details panel on/off |
 | `/` | filter by subject / hash / author |
-| `Esc` | clear the applied filter |
+| `Esc` | clear the applied filter; with no filter — ask to close the overlay |
 | `q` `⌃c` | quit |
 
 **Commit file tree** (`Enter`/`→` from the list)
@@ -111,7 +111,12 @@ overlay.
 | `⌘c` | copy the selection (or the line under the cursor) |
 | `⌘shift+c` | copy `@path#L42` (`#L42-58` for a selected range) |
 | `←` `Tab` | back to the tree |
-| `Esc` | clear selection/search → back to the tree → back to the list |
+| `Esc` | clear selection/search → back to the tree → back to the list → ask to close |
+
+`Esc` at the bottom of the cascade (the commit list, no filter applied) doesn't close
+the overlay silently: a centered kitty-style dialog asks first — `y` / `Enter` / a
+click on **Yes** closes, `n` / `Esc` / **No** keeps it open, `←`/`→`/`Tab` switch the
+buttons. `q` and `⌃c` quit at once, dialog or not.
 
 **Mouse**: click a commit to select, click again to open; wheel scrolls the list.
 In the diff — as in review (click to place the cursor, click on `┈` to expand, select with `Shift` held).

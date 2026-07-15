@@ -124,8 +124,13 @@ project / resume the session).
 | `p` | sessions | preview conversation (same as `→`) |
 | `r` | sessions | rename session |
 | `/` | both | search (filter) the list |
-| `Esc` | both | back (or clear the filter); does not quit |
+| `Esc` | both | back (or clear the filter); at the project list — ask to close the overlay |
 | `q` `⌃c` | both | quit |
+
+`Esc` at the bottom of the cascade (the project list, no filter applied) doesn't close
+the overlay silently: a centered kitty-style dialog asks first — `y` / `Enter` / a
+click on **Yes** closes, `n` / `Esc` / **No** keeps it open, `←`/`→`/`Tab` switch the
+buttons. `q` and `⌃c` quit at once, dialog or not.
 
 **Preview**
 
