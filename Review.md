@@ -211,8 +211,10 @@ on **Yes** closes, `n` / `Esc` / **No** keeps it open, `←`/`→`/`Tab` switch 
 buttons. `q` and `⌃c` quit at once, dialog or not.
 
 File statuses (colored as in an IDE): `A` added — green, `M` modified — blue,
-`D` deleted — red, `R` renamed — cyan, `?` untracked (new, not yet in git) —
-**red** (the file is shown but marked as not added to git).
+`D` deleted — gray, `R` renamed — cyan, `?` untracked (new, not yet in git) —
+**red** (the file is shown but marked as not added to git). A file staged as
+new and then deleted from disk is not shown at all — relative to `HEAD` it is
+not a change.
 
 Untracked files are gathered into an **Unversioned Files** group at the bottom of the
 tree, collapsed by default. `+` on the group node stages all of them at once; `+` on a
