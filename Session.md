@@ -98,8 +98,9 @@ map cmd+shift+s kitten /path/to/familiar/plugins/session.py
 ```
 
 Unlike `familiar enable`, this bare map lacks the toggle-to-close behavior, the
-guard against re-opening the overlay on top of itself, and the Cyrillic key
-duplicates for the Russian layout.
+guard against re-opening the overlay on top of itself, the full-screen open
+from a split (the `stack`-layout switch), and the Cyrillic key duplicates for
+the Russian layout.
 
 ## Keys
 

@@ -59,9 +59,9 @@ map cmd+shift+l kitten /path/to/familiar/plugins/log.py
 ```
 
 Unlike `familiar enable`, this bare map lacks the toggle-to-close behavior, the
-guard against re-opening the overlay on top of itself, the Cyrillic key
-duplicates, and the `cmd+c` / `cmd+shift+c` pass-through for copying inside the
-overlay.
+guard against re-opening the overlay on top of itself, the full-screen open
+from a split (the `stack`-layout switch), the Cyrillic key duplicates, and the
+`cmd+c` / `cmd+shift+c` pass-through for copying inside the overlay.
 
 ## Keys
 
