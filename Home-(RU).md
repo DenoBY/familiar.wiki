@@ -16,7 +16,7 @@
 | Кит | Хоткей | Что делает |
 |---|---|---|
 | [session](Session-(RU)) | `Cmd+Shift+S` | Просмотр и управление сессиями Claude Code — resume, fork, continue, новая сессия, git worktree, предпросмотр диалога транскриптом (с вызовами инструментов и их выводом), переименование и реальная активность (какие сессии запущены прямо сейчас). |
-| [review](Review-(RU)) | `Cmd+Shift+R` | Двухпанельный ревьювер незакоммиченных правок git: дерево файлов + unified diff с подсветкой синтаксиса, word-diff, go to definition, поиск, прыжки по изменениям, git add из дерева и построчные замечания, собираемые в markdown — в буфер обмена или сразу в промт Claude. `Cmd+Shift+F` — режим Find in Files: живой `git grep` по всему проекту. |
+| [review](Review-(RU)) | `Cmd+Shift+R` | Двухпанельный ревьювер незакоммиченных правок git: дерево файлов + unified diff с подсветкой синтаксиса, word-diff, go to definition, поиск, прыжки по изменениям, git add из дерева и построчные замечания, собираемые в markdown — в буфер обмена или сразу в промт Claude. `Cmd+Shift+F` внутри оверлея — режим Find in Files: живой `git grep` по всему проекту. |
 | [log](Log-(RU)) | `Cmd+Shift+L` | Просмотр истории git: список коммитов с графом веток, по коммиту — двухпанельный diff (тот же движок, что у `review`), `git fetch` / `git push` и копирование hash / `@путь` / `@путь#L42` для промта Claude Code. |
 
 ## Быстрый старт
@@ -27,7 +27,7 @@ brew install denoby/familiar/familiar
 familiar enable --all
 ```
 
-Перезагрузи конфиг kitty (`Cmd+Ctrl+,`) и жми `Cmd+Shift+S` / `R` / `L` (`F` — review сразу в Find in Files).
+Перезагрузи конфиг kitty (`Cmd+Ctrl+,`) и жми `Cmd+Shift+S` / `R` / `L` (внутри review `Cmd+Shift+F` переключает в Find in Files).
 Подробности, режимы установки и удаление: [Установка](Installation-(RU)).
 
 ## Требования

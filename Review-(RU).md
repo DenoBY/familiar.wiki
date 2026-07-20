@@ -101,9 +101,9 @@ Cmd, поэтому триггер — ⌥-клик. Пока зажат ⌥, к
 
 ## Find in Files
 
-`Cmd+Shift+F` переключает оверлей в поиск по всему проекту, как в IDE
-(нажатый вне оверлея, тот же хоткей открывает review сразу в нём). Строка
-запроса живая: результаты появляются по мере набора — под капотом `git grep`,
+`Cmd+Shift+F` внутри оверлея переключает его в поиск по всему проекту, как
+в IDE (вне оверлея хоткей ничего не делает — режим живёт только в review).
+Строка запроса живая: результаты появляются по мере набора — под капотом `git grep`,
 поэтому `.gitignore` уважается, untracked-файлы видны, бинарники
 пропускаются. Smart-case: запрос целиком в нижнем регистре ищется без учёта
 регистра, любая заглавная делает поиск точным; `x` превращает запрос в POSIX
@@ -146,14 +146,13 @@ familiar enable review
 ```
 
 Перезагрузить конфиг: `Cmd+Ctrl+,` (или перезапустить kitty). Открыть:
-`cmd+shift+r`, либо `cmd+shift+f` — сразу в Find in Files.
+`cmd+shift+r`; `cmd+shift+f` внутри оверлея переключает в Find in Files.
 
 Минимальный fallback — ручной `map` в `~/.config/kitty/kitty.conf` (или
 include-файле):
 
 ```conf
 map cmd+shift+r kitten /path/to/familiar/plugins/review.py
-map cmd+shift+f kitten /path/to/familiar/plugins/review.py --search
 ```
 
 В отличие от `familiar enable`, голый `map` лишён toggle-закрытия, защиты от

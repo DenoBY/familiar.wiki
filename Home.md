@@ -16,7 +16,7 @@ git-log/diff browser. Pure Python standard library plus a bundled Pygments — n
     1) Cmd+Shift+S — проекты → Enter на repo → превью «Fix sunset rounding bug», прокрутить
     2) Esc назад до проектов, q — выход, Cmd+Shift+R — дерево + дифф core.py, переключить `a`
     3) q — выход, Cmd+Shift+L — список коммитов, нажать `a` (все ветки) и `i` (панель)
-    4) q — выход, Cmd+Shift+F — review в режиме Find in Files: набрать `angle`, Enter
+    4) q — выход, Cmd+Shift+R → Cmd+Shift+F (режим Find in Files): набрать `angle`, Enter
   Конвертация: ffmpeg -i tour.mov -vf "fps=10,scale=960:-1" preview.gif (держать < 10 МБ)
 -->
 ![familiar — a quick tour of the overlays](img/preview.gif)
@@ -26,7 +26,7 @@ Each kitten is a full-screen overlay opened by a hotkey:
 | Kitten | Hotkey | What it does |
 |---|---|---|
 | [session](Session) | `Cmd+Shift+S` | Browse and manage Claude Code sessions — resume, fork, continue, new session, git worktree, transcript preview with tool calls and their output, rename, and live activity (which sessions are running right now). |
-| [review](Review) | `Cmd+Shift+R` | Two-pane reviewer for uncommitted git changes: file tree + syntax-highlighted unified diff, word-diff, go to definition, search, jump-by-change, staging files from the tree, and line comments collected into markdown — copied to the clipboard or pasted straight into Claude's prompt. `Cmd+Shift+F` — Find in Files mode: live project-wide `git grep`. |
+| [review](Review) | `Cmd+Shift+R` | Two-pane reviewer for uncommitted git changes: file tree + syntax-highlighted unified diff, word-diff, go to definition, search, jump-by-change, staging files from the tree, and line comments collected into markdown — copied to the clipboard or pasted straight into Claude's prompt. `Cmd+Shift+F` inside the overlay — Find in Files mode: live project-wide `git grep`. |
 | [log](Log) | `Cmd+Shift+L` | Git history browser: commit list with a branch graph, per-commit two-pane diff (same engine as `review`), `git fetch` / `git push`, and copying hashes / `@path` / `@path#L42` to feed Claude Code. |
 
 ## Quick start
@@ -37,7 +37,7 @@ brew install denoby/familiar/familiar
 familiar enable --all
 ```
 
-Reload the kitty config (`Cmd+Ctrl+,`) and press `Cmd+Shift+S` / `R` / `L` (`F` — review straight in Find in Files).
+Reload the kitty config (`Cmd+Ctrl+,`) and press `Cmd+Shift+S` / `R` / `L` (inside review, `Cmd+Shift+F` switches to Find in Files).
 Details, install modes and uninstall: [Installation](Installation).
 
 ## Requirements

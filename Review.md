@@ -121,9 +121,9 @@ hand over identifiers you can jump to while ⌥ is held.
 
 ## Find in Files
 
-`Cmd+Shift+F` switches the overlay into an IDE-style search across the whole
-project (pressed outside the overlay, the same hotkey opens review straight in
-it). The query line is live: results appear as you type — `git grep` under the
+`Cmd+Shift+F` inside the overlay switches it into an IDE-style search across
+the whole project (outside the overlay the hotkey does nothing — the mode
+lives only in review). The query line is live: results appear as you type — `git grep` under the
 hood, so `.gitignore` is respected, untracked files are seen, binaries are
 skipped. Smart-case: an all-lowercase query is case-insensitive, any capital
 letter makes it exact; `x` turns the query into a POSIX extended regex (a bad
@@ -144,7 +144,8 @@ search pane itself is read-only.
   Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
   Запуск:   CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude /Applications/kitty.app/Contents/MacOS/kitty --detach -d /tmp/familiar-demo/repo
   Окно:     150×45 ячеек, тема ghostty
-  Клавиши:  Cmd+Shift+F → набрать `angle` → Enter (фокус остаётся в дереве —
+  Клавиши:  Cmd+Shift+R → Cmd+Shift+F (режим только изнутри) → набрать `angle`
+            → Enter (фокус остаётся в дереве —
             вхождение на текущей строке подсвечено реверсом)
   В кадре:  заголовок «find ‘angle’ — 9 matches in 3 files», дерево sundial с +4/+2/+3,
             core.py справа с подсвеченным совпадением, счётчик n/N 1/4 в футере
@@ -174,14 +175,13 @@ familiar enable review
 ```
 
 Reload the config with `Cmd+Ctrl+,` (macOS) or restart kitty. Open:
-`cmd+shift+r`, or `cmd+shift+f` for Find in Files right away.
+`cmd+shift+r`; `cmd+shift+f` inside the overlay switches to Find in Files.
 
 Minimal fallback — a manual `map` in `~/.config/kitty/kitty.conf` (or an
 included file):
 
 ```conf
 map cmd+shift+r kitten /path/to/familiar/plugins/review.py
-map cmd+shift+f kitten /path/to/familiar/plugins/review.py --search
 ```
 
 Unlike `familiar enable`, this bare map lacks the toggle-to-close behavior, the
