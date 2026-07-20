@@ -39,7 +39,7 @@ kitty. (`Ctrl+Shift+F5` — это *Linux*-дефолт перезагрузки
 |---|---|
 | `familiar enable --all` | все киты **+** [конфиг терминала](Terminal-Config-(RU)) (вид, сплиты, табы, русская раскладка) — спросит подтверждение, т.к. переопределит твои настройки kitty |
 | `familiar enable --kittens` | только все киты, конфиг терминала не трогает |
-| `familiar enable session review log` | только названные оверлеи (`--terminal` добавит и конфиг терминала) |
+| `familiar enable session review log search` | только названные оверлеи (`--terminal` добавит и конфиг терминала) |
 | `familiar enable --terminal` | только конфиг терминала, без китов |
 | `familiar enable --all --theme darcula` | то же, что `--all`, но с палитрой Darcula (JetBrains) вместо дефолтной — см. [Темы](Themes-(RU)) |
 | `familiar disable` | снять familiar-блок (`--restore` вернёт `kitty.conf` из копии, снятой при первом enable) |
