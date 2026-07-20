@@ -80,7 +80,10 @@ Plus a third view (`v`) — **final code**, the way an IDE shows it: the whole f
   `.cursor/` → Cursor, `.zed/` → Zed — the **whole project** opens focused on the line,
   and the **overlay stays open**. If there's no config — `$VISUAL`/`$EDITOR`, otherwise
   `vim` in a new tab (in which case the overlay closes — a terminal editor needs a terminal).
-- **Search the diff** (`/`, navigate with `n` / `N`) with match highlighting.
+- **Search the diff** (`⌘f`, navigate with `n` / `N`) with match highlighting.
+- **Find in Files** (`⌘⇧f`) — IDE-style live search across the whole project
+  (`git grep` under the hood), with a tree of matching files and an in-file
+  preview — see [Find in Files](#find-in-files).
 - Filter the tree by file name (`f`), Russian keyboard layout for shortcuts.
 
 The project folder and git root are determined from the `cwd` of the window the hotkey was pressed in.
@@ -118,6 +121,40 @@ even on large repos.
 Shift/Alt/Ctrl, never Cmd, so the trigger is ⌥-click. The pointer turns into a
 hand over identifiers you can jump to while ⌥ is held.
 
+## Find in Files
+
+`⌘⇧f` switches the overlay into project-wide search — the IDE's Find in Files,
+without leaving the terminal. The search is **live**: results appear as you
+type (from 2 characters on). On the left, a tree of matching files with match
+counts; on the right, the selected file **as is**, with the matches highlighted:
+
+<!-- SCREENSHOT img/review-find.png
+  Стенд/Запуск: как выше
+  Клавиши:  Cmd+Shift+R → Cmd+Shift+F → набрать `sundial` → Enter → Tab в файл
+  В кадре:  шапка «find ‘sundial’ — N matches in M files», слева дерево файлов
+            со счётчиками совпадений, справа файл с подсвеченными совпадениями,
+            футер режима find
+-->
+![review — Find in Files mode with live matches](img/review-find.png)
+
+- Powered by `git grep`: respects `.gitignore`, sees untracked files, skips
+  binaries. **Smart-case** — an all-lowercase query is case-insensitive.
+- `x` toggles **regex** mode (POSIX ERE, as in `git grep -E`); a broken
+  pattern shows git's error instead of a silent empty list.
+- `n` / `N` and `[` / `]` jump between matches; `⌘f` edits the query.
+- `Enter` on a match opens the file through review's own navigation: a
+  **changed** file lands in its regular diff with the full toolset (comments,
+  staging), any other file opens in the same read-only view as
+  go-to-definition — `⌃o` goes back.
+- `e` opens the editor at the match line, `⌘c` / `⌘⇧c` copy the code or a
+  `@path#L42` reference, `r` re-runs the search.
+- `Esc` (or `⌘⇧f` again) returns to the review exactly where you left it —
+  filter, folds, cursor and scroll positions included.
+
+The mode itself is read-only: comments, staging and reverts are review
+features and stay in review. The hotkey works **only inside the overlay** —
+globally `⌘⇧f` is left alone.
+
 ## Setup
 
 ```sh
@@ -136,7 +173,8 @@ map cmd+shift+r kitten /path/to/familiar/plugins/review.py
 Unlike `familiar enable`, this bare map lacks the toggle-to-close behavior, the
 guard against re-opening the overlay on top of itself, the full-screen open
 from a split (the `stack`-layout switch), the Cyrillic key duplicates, and the
-`cmd+c` / `cmd+shift+c` pass-through for copying inside the overlay.
+`cmd+c` / `cmd+shift+c` / `cmd+f` / `cmd+shift+f` pass-through for copying,
+search and Find in Files inside the overlay.
 
 ## Keys
 
@@ -182,13 +220,15 @@ again to fold/unfold; click a diff line to place the cursor,
 | `d` | go to the definition of the selected word (also ⌥-click a symbol) |
 | `⌃o` | back after a go-to-definition jump |
 
-**While typing** (comment / filter / search)
+**While typing** (comment / filter / search / find)
 
 | Key | Action |
 |---|---|
 | `Enter` | save (in a comment: an empty text deletes it) |
 | `Shift+Enter` | new line — comments are multi-line and wrap by words |
-| `Ctrl+W` | erase the word before the cursor |
+| `←`/`→`, `Home`/`End` | move the caret — insertion happens at the caret |
+| `Backspace` / `Delete` | erase before / after the caret |
+| `Ctrl+W` | erase the word before the caret |
 | `Ctrl+U` | erase the whole text |
 | `Esc` | cancel |
 
@@ -200,7 +240,8 @@ again to fold/unfold; click a diff line to place the cursor,
 | `h` / `l` | horizontal scroll of the diff (long lines) |
 | `a` | view mode: hunks only ↔ whole file |
 | `v` | pane view: unified diff ↔ final code (IDE-style) |
-| `/` `n`/`N` | search the diff and jump between matches |
+| `⌘f` `n`/`N` | search the diff and jump between matches |
+| `⌘⇧f` | Find in Files — live project-wide search (`Esc` returns) |
 | `⌘c` | copy: in the tree — `@path` of the file/folder, in the diff — the selection / line under the cursor |
 | `⌘shift+c` | copy `@path#L42` (in the tree — `@path`) |
 | `e` | open the file in the project IDE (`.idea`/`.vscode`/`.cursor`/`.zed`) or `$EDITOR` |

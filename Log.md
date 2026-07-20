@@ -34,11 +34,11 @@ a branch graph, and a details panel are added.
 - **`git push`** (`p`) — push the current branch after a `y` confirmation.
 - **Copy hash** of the selected commit (`⌘c`) — for pasting into a prompt/command.
 - **Lazy loading**: commits are fetched in batches as you scroll down.
-- **Filter** (`/`) — by subject, short hash, and author.
+- **Filter** (`/` or `⌘f`) — by subject, short hash, and author.
 - For the selected commit (`Enter` / `→`) — its changes relative to the first parent:
   file tree + unified diff with syntax highlighting, word-diff, sticky header,
   a "hunks only ↔ whole file" mode (`a`), jump between changes (`[` / `]`),
-  horizontal scroll (`h` / `l`), and search (`/`, `n` / `N`).
+  horizontal scroll (`h` / `l`), and search (`⌘f`, `n` / `N`).
 - Russian keyboard layout for shortcuts (by key position).
 
 The project folder and git root are determined from the `cwd` of the window the hotkey is pressed in.
@@ -79,7 +79,7 @@ from a split (the `stack`-layout switch), the Cyrillic key duplicates, and the
 | `a` | current branch ↔ all branches (`--all`) |
 | `g` | branch graph on/off |
 | `i` | details panel on/off |
-| `/` | filter by subject / hash / author |
+| `/` `⌘f` | filter by subject / hash / author |
 | `Esc` | clear the applied filter; with no filter — ask to close the overlay |
 | `q` `⌃c` | quit |
 
@@ -107,7 +107,7 @@ from a split (the `stack`-layout switch), the Cyrillic key duplicates, and the
 | `h` / `l` | horizontal scroll (long lines) |
 | `a` | view mode: hunks only ↔ the whole file |
 | `v` | pane view: unified diff ↔ final code (IDE-style) |
-| `/` `n`/`N` | search the diff and jump between matches |
+| `⌘f` `n`/`N` | search the diff and jump between matches |
 | `⌘c` | copy the selection (or the line under the cursor) |
 | `⌘shift+c` | copy `@path#L42` (`#L42-58` for a selected range) |
 | `←` `Tab` | back to the tree |
