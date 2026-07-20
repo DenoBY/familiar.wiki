@@ -133,11 +133,14 @@ On the left — files with match counts (noisy folders stay hidden until `u`),
 on the right — the file itself with syntax highlighting and all matches;
 `n`/`N` and `[`/`]` jump between them, a cap of 2000 matches keeps huge result
 sets responsive. `e` opens the editor at the match, `⌘c` / `⌘⇧c` copy the code
-or a `@path#L42` reference for a Claude prompt. `Esc` (or `Cmd+Shift+F` again)
-returns to the review exactly where you left it. The mode is read-only:
-comments, staging and go-to-definition live in the normal review.
+or a `@path#L42` reference for a Claude prompt. `Enter` on a match opens the
+file through review's own navigation: a changed file lands in its diff with
+the full review toolset (comments, staging, go to definition), any other
+opens read-only like go-to-definition, and `⌃o` goes back. `Esc` (or
+`Cmd+Shift+F` again) returns to the review exactly where you left it; the
+search pane itself is read-only.
 
-<!-- SCREENSHOT img/search.png
+<!-- SCREENSHOT img/review-find.png
   Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
   Запуск:   CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude /Applications/kitty.app/Contents/MacOS/kitty --detach -d /tmp/familiar-demo/repo
   Окно:     150×45 ячеек, тема ghostty
@@ -146,14 +149,14 @@ comments, staging and go-to-definition live in the normal review.
   В кадре:  заголовок «find ‘angle’ — 9 matches in 3 files», дерево sundial с +4/+2/+3,
             core.py справа с подсвеченным совпадением, счётчик n/N 1/4 в футере
 -->
-![review — Find in Files mode with live git grep](img/search.png)
+![review — Find in Files mode with live git grep](img/review-find.png)
 
 **Keys (Find in Files)**
 
 | Key | Action |
 |---|---|
 | typing | live search from 2 characters |
-| `Enter` | in the query line — keep the query; on a file — open it at the match |
+| `Enter` | in the query line — keep the query; on a file — preview at the match; on a match line — open the file in review (`⌃o` back) |
 | `⌘f` | edit the query |
 | `n` / `N`, `[` / `]` | previous / next match |
 | `x` | regex mode on/off |
