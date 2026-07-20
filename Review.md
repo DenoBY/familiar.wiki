@@ -157,6 +157,7 @@ search pane itself is read-only.
 | Key | Action |
 |---|---|
 | typing | live search from 2 characters |
+| `←` `→`, `Home` / `End` | move the caret (insertion, `Backspace` and forward `Delete` work at the caret) |
 | `Enter` | in the query line — keep the query; on a file — preview at the match; on a match line — open the file in review (`⌃o` back) |
 | `⌘f` | edit the query |
 | `n` / `N`, `[` / `]` | previous / next match |
