@@ -80,7 +80,8 @@ Plus a third view (`v`) — **final code**, the way an IDE shows it: the whole f
   `.cursor/` → Cursor, `.zed/` → Zed — the **whole project** opens focused on the line,
   and the **overlay stays open**. If there's no config — `$VISUAL`/`$EDITOR`, otherwise
   `vim` in a new tab (in which case the overlay closes — a terminal editor needs a terminal).
-- **Search the diff** (`/`, navigate with `n` / `N`) with match highlighting.
+- **Search the diff** (`⌘f`, navigate with `n` / `N`) with match highlighting.
+- **Find in Files** (`Cmd+Shift+F`) — live project-wide `git grep`, see below.
 - Filter the tree by file name (`f`), Russian keyboard layout for shortcuts.
 
 The project folder and git root are determined from the `cwd` of the window the hotkey was pressed in.
@@ -118,19 +119,66 @@ even on large repos.
 Shift/Alt/Ctrl, never Cmd, so the trigger is ⌥-click. The pointer turns into a
 hand over identifiers you can jump to while ⌥ is held.
 
+## Find in Files
+
+`Cmd+Shift+F` switches the overlay into an IDE-style search across the whole
+project (pressed outside the overlay, the same hotkey opens review straight in
+it). The query line is live: results appear as you type — `git grep` under the
+hood, so `.gitignore` is respected, untracked files are seen, binaries are
+skipped. Smart-case: an all-lowercase query is case-insensitive, any capital
+letter makes it exact; `x` turns the query into a POSIX extended regex (a bad
+pattern shows git's error instead of "no matches").
+
+On the left — files with match counts (noisy folders stay hidden until `u`),
+on the right — the file itself with syntax highlighting and all matches;
+`n`/`N` and `[`/`]` jump between them, a cap of 2000 matches keeps huge result
+sets responsive. `e` opens the editor at the match, `⌘c` / `⌘⇧c` copy the code
+or a `@path#L42` reference for a Claude prompt. `Esc` (or `Cmd+Shift+F` again)
+returns to the review exactly where you left it. The mode is read-only:
+comments, staging and go-to-definition live in the normal review.
+
+<!-- SCREENSHOT img/search.png
+  Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
+  Запуск:   CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude /Applications/kitty.app/Contents/MacOS/kitty --detach -d /tmp/familiar-demo/repo
+  Окно:     150×45 ячеек, тема ghostty
+  Клавиши:  Cmd+Shift+F → набрать `angle` → Enter (фокус остаётся в дереве —
+            вхождение на текущей строке подсвечено реверсом)
+  В кадре:  заголовок «find ‘angle’ — 9 matches in 3 files», дерево sundial с +4/+2/+3,
+            core.py справа с подсвеченным совпадением, счётчик n/N 1/4 в футере
+-->
+![review — Find in Files mode with live git grep](img/search.png)
+
+**Keys (Find in Files)**
+
+| Key | Action |
+|---|---|
+| typing | live search from 2 characters |
+| `Enter` | in the query line — keep the query; on a file — open it at the match |
+| `⌘f` | edit the query |
+| `n` / `N`, `[` / `]` | previous / next match |
+| `x` | regex mode on/off |
+| `r` | rescan (rerun the search) |
+| `u` | show/hide noisy folders |
+| `⌘c` / `⌘⇧c` | copy the code / `@path#L42` |
+| `e` | open the editor at the current match |
+| `Esc` | cancel the query edit → back to the tree → leave the mode |
+| `q` `⌃c` | quit the overlay |
+
 ## Setup
 
 ```sh
 familiar enable review
 ```
 
-Reload the config with `Cmd+Ctrl+,` (macOS) or restart kitty. Open: `cmd+shift+r`.
+Reload the config with `Cmd+Ctrl+,` (macOS) or restart kitty. Open:
+`cmd+shift+r`, or `cmd+shift+f` for Find in Files right away.
 
 Minimal fallback — a manual `map` in `~/.config/kitty/kitty.conf` (or an
 included file):
 
 ```conf
 map cmd+shift+r kitten /path/to/familiar/plugins/review.py
+map cmd+shift+f kitten /path/to/familiar/plugins/review.py --search
 ```
 
 Unlike `familiar enable`, this bare map lacks the toggle-to-close behavior, the
@@ -163,6 +211,8 @@ again to fold/unfold; click a diff line to place the cursor,
 | `r` | rescan changes (refresh) |
 | `u` | show/hide noisy folders (`.idea`, `node_modules`, `__pycache__`, …) |
 | `f` | filter the tree by file name |
+| `⌘f` | search the diff |
+| `⌘⇧f` | Find in Files across the project (see below) |
 | `Esc` | clear the applied filter; with no filter — ask to close the overlay |
 | `q` `⌃c` | quit |
 
@@ -200,7 +250,7 @@ again to fold/unfold; click a diff line to place the cursor,
 | `h` / `l` | horizontal scroll of the diff (long lines) |
 | `a` | view mode: hunks only ↔ whole file |
 | `v` | pane view: unified diff ↔ final code (IDE-style) |
-| `/` `n`/`N` | search the diff and jump between matches |
+| `⌘f`, `n`/`N` | search the diff and jump between matches |
 | `⌘c` | copy: in the tree — `@path` of the file/folder, in the diff — the selection / line under the cursor |
 | `⌘shift+c` | copy `@path#L42` (in the tree — `@path`) |
 | `e` | open the file in the project IDE (`.idea`/`.vscode`/`.cursor`/`.zed`) or `$EDITOR` |

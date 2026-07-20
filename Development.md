@@ -40,7 +40,7 @@ What's covered is in `tests/README.md` in the repo. Style is checked with
 
 Every screenshot in this wiki is taken on a reproducible **demo stand** — a
 generated git repo with photogenic history and uncommitted changes (for
-`review`, `log` and `search`) plus a fake Claude Code storage with live sessions and a
+`review` and `log`) plus a fake Claude Code storage with live sessions and a
 rich transcript (for `session`). Regenerate it any time the UI changes and
 retake the shots:
 

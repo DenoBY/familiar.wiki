@@ -40,7 +40,7 @@ Pick how much to wire in:
 |---|---|
 | `familiar enable --all` | all kittens **+** the [terminal config](Terminal-Config) (look, splits, tabs, Russian layout) — asks first, since it overrides your kitty settings |
 | `familiar enable --kittens` | all kittens only, leaves your terminal config untouched |
-| `familiar enable session review log search` | only the named overlays (add `--terminal` for the terminal config too) |
+| `familiar enable session review log` | only the named overlays (add `--terminal` for the terminal config too) |
 | `familiar enable --terminal` | only the terminal config, no kittens |
 | `familiar enable --all --theme darcula` | same as `--all`, but with the Darcula palette (JetBrains) instead of the default one — see [Themes](Themes) |
 | `familiar disable` | remove the familiar block (`--restore` reverts `kitty.conf` from the backup taken on first enable) |
