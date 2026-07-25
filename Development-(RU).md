@@ -7,6 +7,7 @@ Homebrew-сборка — для повседневной работы. Чтоб
 всё на рабочем `~/.config/kitty`:
 
 ```sh
+brew tap denoby/familiar https://github.com/DenoBY/familiar
 brew install denoby/familiar/familiar
 familiar enable --all          # обычное использование — релизная сборка
 
@@ -51,13 +52,21 @@ python3 tools/demo_stand.py --dir /tmp/familiar-demo    # --wipe для пере
 Дальше запускается отдельный инстанс kitty, нацеленный на фейковое хранилище:
 
 ```sh
-CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude \
-  /Applications/kitty.app/Contents/MacOS/kitty --detach --directory /tmp/familiar-demo/repo
+FAMILIAR_THEME=ghostty CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude \
+  /Applications/kitty.app/Contents/MacOS/kitty --detach \
+  --config <checkout>/config/kitty.conf --directory /tmp/familiar-demo/repo
 ```
 
-(Переменная должна попасть в окружение *процесса* kitty — киты наследуют её
-оттуда. Запуск из шелла — простейший способ; строка `env` в `kitty.conf` тоже
-работает, но требует полного перезапуска и правит боевой конфиг.)
+(Переменные должны попасть в окружение *процесса* kitty — киты наследуют их
+оттуда, поэтому запуск из шелла проще всего. `--config` уводит инстанс от
+боевого `~/.config/kitty`: кадры снимаются в дефолтной теме `ghostty`, а личный
+`env FAMILIAR_THEME=darcula`, запечённый в `familiar.conf`, иначе перекрасил бы
+каждый кадр.)
+
+Все кадры wiki снимаются при размере окна 150×45 ячеек (гифка склеивается из
+одинаковых). Исключение — darcula-кадр: второй инстанс с
+`FAMILIAR_THEME=darcula` и ещё одним `--config <checkout>/config/look/darcula.conf`
+после первого.
 
 В этом окне:
 

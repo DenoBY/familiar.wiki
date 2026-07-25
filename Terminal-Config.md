@@ -26,7 +26,10 @@ in the repo under `config/` and is **optional**: the kittens run on any kitty.
 - **Tabs** — top, rounded powerline "pill" style (`tabs.conf`). Titles are
   capped at 30 cells; a tab running Claude Code (kitty detects it by the `✳ `
   the CLI puts in the window title) shows `project❘topic` instead, plain
-  shell tabs keep their usual title.
+  shell tabs keep their usual title. A kitten overlay titles itself
+  `Session` / `Review` / `Log`, and a claude session opened by the session
+  kitten gets the title `claude · <project>` — so those tabs read as the
+  thing they are, not as a bare "kitty".
 - **Splits** — Ghostty-style panes (`splits.conf`).
 - **Titlebar** — tinted to the terminal background (macOS).
 
@@ -50,7 +53,7 @@ config (as `terminal.conf`) plus the kittens. See [Installation](Installation).
 To use just this terminal config by hand, copy the files and restart kitty:
 
 ```sh
-cp config/*.conf ~/.config/kitty/
+cp -R config/kitty.conf config/terminal.conf config/keys config/look ~/.config/kitty/
 ```
 
 > `cp` overwrites same-named files (notably `kitty.conf`) — back up your existing
@@ -69,11 +72,12 @@ hubs (`kitty.conf`, `terminal.conf`) stay at the root.
 |---|---|
 | `kitty.conf` | Thin entry for the manual `cp` path — just `include terminal.conf`. |
 | `terminal.conf` | Look-only hub — pulls in the others in order (`restored-defaults` **first**, so its `clear_all_shortcuts` runs before anything is mapped). This is what `familiar enable --all` includes. |
-| `keys/restored-defaults.conf` | `clear_all_shortcuts` + a curated macOS `Cmd` set: font size (`Cmd+=/-/0`), new window/tab (`Cmd+N/T/Enter`), tab nav (`Cmd+Shift+[ ]`), rename tab (`Cmd+Shift+I`), clipboard (`Cmd+C/V`), search (`Cmd+F`), clear screen (`Cmd+K/L`), scroll, quit/hide/minimize (`Cmd+Q/H/M`), edit/reload config (`Cmd+,` / `Cmd+Ctrl+,`). |
+| `keys/restored-defaults.conf` | `clear_all_shortcuts` + a curated macOS `Cmd` set: font size (`Cmd+=/-/0`), new window/tab (`Cmd+N/T`), tab nav (`Cmd+Shift+[ ]`), rename tab (`Cmd+Shift+I`), clipboard (`Cmd+C/V`), search (`Cmd+F`), clear screen (`Cmd+K/L`), scroll, quit/hide/minimize (`Cmd+Q/H/M`), edit/reload config (`Cmd+,` / `Cmd+Ctrl+,`). |
 | `look/ghostty.conf` | The look: Ghostty's default dark palette + JetBrains Mono 12 + macOS titlebar tinted to background. **Needs the font installed.** |
 | `keys/russian-ctrl.conf` | Remaps `Ctrl+<Cyrillic>` to the same control code as the Latin key, by physical ЙЦУКЕН→QWERTY position — so `Ctrl+C/V/…` keep working while typing Russian. |
 | `keys/splits.conf` | Ghostty-style panes: `Cmd+D` / `Cmd+Shift+D` split, `Cmd+Shift+arrows` move focus, `Cmd+Shift+Enter` zoom (stack), `Cmd+W` close pane, `Cmd+Shift+W` close tab. |
-| `look/tabs.conf` | Top rounded powerline "pill" tabs + colors, `Cmd+1…9` go to tab. Titles capped at 30 cells; a Claude Code tab (title starts with `✳`) renders as `project❘topic`. |
+| `keys/mouse.conf` | Passes `Shift`+click through to a kitten that has grabbed the mouse (an unmap for grabbed mode only) — this is what `Shift`+click file marking in review rides on; ordinary Shift-selection in the shell is untouched. |
+| `look/tabs.conf` | Top rounded powerline "pill" tabs + colors, `Cmd+1…9` go to tab. Titles capped at 30 cells; a Claude Code tab (title starts with `✳`) renders as `project❘topic`, every other title (shell, kitten overlays, `claude · <project>`) is shown as-is. |
 | `look/darcula.conf` | Optional JetBrains Darcula theme (`familiar enable --theme darcula`). Loaded **after** `ghostty.conf` and `tabs.conf`, so it overrides their colors (terminal palette and tab bar); the font, the titlebar and the pill shape of the tabs stay. |
 
 Note: `clear_all_shortcuts` wipes **all** of kitty's built-in shortcuts,

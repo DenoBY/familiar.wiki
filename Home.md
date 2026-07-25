@@ -50,7 +50,9 @@ Details, install modes and uninstall: [Installation](Installation).
 - **Claude Code** — required by `session` only; it reads `~/.claude`
   (honors `CLAUDE_CONFIG_DIR`).
 - **No external Python dependencies** — the kittens run on kitty's bundled
-  Python using only the standard library.
+  Python: the standard library plus a copy of Pygments shipped with familiar
+  (`plugins/vendor`). Without it, syntax highlighting falls back to a built-in
+  regex lexer.
 
 ## Wiki map
 

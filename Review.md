@@ -20,7 +20,11 @@ changed within a line are highlighted brighter (word-diff):
 ![review — a full-file diff with syntax highlighting](img/review.png)
 
 `a` toggles the view — the whole file, or just the changed hunks with unchanged
-context collapsed into `┈` separators (click one to reveal the hidden lines):
+context collapsed into `┈` separators. `Enter` (or a click) on a separator reveals the
+next 50 hidden lines: they continue the code above the separator, while the separator
+itself, the cursor and the viewport move down with them, so the next press lands on the
+same spot on screen. The label says how many lines are still hidden and how many the
+next press will reveal (`Enter to expand` when what's left fits in one step):
 
 <!-- SCREENSHOT img/review-hunks.png
   Стенд/Запуск: как выше
@@ -35,7 +39,7 @@ Plus a third view (`v`) — **final code**, the way an IDE shows it: the whole f
 ## What it can do
 
 - Shows the **uncommitted changes** in the working tree (vs `HEAD`), untracked files included.
-- On the left, a **tree** of files (folders in blue, files colored by status `M`/`A`/`D`/`R`).
+- On the left, a **tree** of files (folders in bold, files colored by status `M`/`A`/`D`/`R`).
 - On the right, the **unified diff** of the selected file: additions in green `+`, deletions in red `−`,
   context with IDE-grade **syntax highlighting** (Pygments): functions, types, `self`,
   decorators, docstrings, f-strings — by file extension. Updates instantly as you move.
@@ -48,9 +52,10 @@ Plus a third view (`v`) — **final code**, the way an IDE shows it: the whole f
   expanded, with changes marked inline.
 - **Final code** (`v`) — an IDE-style view: read the code as it will look after the merge.
   No `+`/`−`, no removed lines, no highlighting inside the lines — just a gutter marker
-  (`▎` green — added, `▎` blue — modified, `▔` red — something was cut here). To see what
-  exactly changed within a line, switch back to the unified view. Jumps, comments, copying
-  and search work as in the diff, and the cursor stays on the same line when you switch.
+  (`▎` green — added, `▎` blue — modified, `▔` red — something was cut here, `▁` red —
+  code was cut after the last line of the file). To see what exactly changed within a
+  line, switch back to the unified view. Jumps, comments, copying and search work as in
+  the diff, and the cursor stays on the same line when you switch.
 - **A change map on the scrollbar** to the right of the diff — colored ticks show where the
   edits are (green — added, blue — modified, red — deleted), so you can see where to scroll.
 - **Jump between changes** (`[` / `]`) — across edit blocks within the diff (in both modes).
@@ -112,8 +117,11 @@ PSR-4, incl. `enum`; Go package symbols via `go.mod`) — and so are receivers: 
 call through an imported class or module (`Order::create()`, `mod.func()`,
 `Api.get()`) jumps straight into its file. Everything else falls back to
 `git grep` over the source files of the click's language (then all source
-files), new untracked files included — no index or language server needed, fast
-even on large repos.
+files), new untracked files included — no index or language server needed.
+The repo-wide search runs in a background thread: the overlay keeps
+redrawing, the footer shows `searching for '<symbol>'…`, and a second
+⌥-click is ignored until it is done. If git fails or hits the timeout, its
+error is shown instead of a confident "no definition for '<symbol>'".
 
 ⌘-click is not possible: the terminal mouse protocol carries only
 Shift/Alt/Ctrl, never Cmd, so the trigger is ⌥-click. The pointer turns into a
@@ -197,17 +205,20 @@ Two focus areas: the **tree** (left, navigate files) and the **diff** (right, cu
 lines for comments). Switch with `Tab` or the arrows `←` (tree) / `→` (diff).
 
 **Mouse**: click a file in the tree to select it; click a folder to select it, click it
-again to fold/unfold; click a diff line to place the cursor,
-**double-click a word** to select just that word (for copy),
-**double-click** to open a comment; click a **line number** to comment on that line;
-⌥-click a symbol — go to its definition; click the `┈` separator to reveal hidden lines.
-(While mouse capture is on, select text for copying with `Shift` held down.)
+again to fold/unfold; ⇧-click a tree row to mark the whole range from the anchor,
+⌥-click one to toggle the mark on that file or folder (the cursor stays put);
+click a diff line to place the cursor, **double-click a word** to select just that word
+(for copy); click a **line number** to comment on that line; ⌥-click a symbol — go to
+its definition; click the `┈` separator to reveal the next 50 hidden lines.
+(Text in the diff is selected by dragging the mouse and copied with `⌘c`; with the
+terminal config enabled, `Shift` goes to the tree marks, not to kitty's own selection.)
 
 **Tree focus**
 
 | Key | Action |
 |---|---|
 | `↑/↓` | navigate files (the diff on the right updates) |
+| `⇧↑/↓` | mark files (multi-select): paints the range from the anchor |
 | `g` / `G` | first / last file |
 | `Enter` `Space` | collapse/expand folder |
 | `→` `Tab` | go to the diff (cursor over lines) |
@@ -218,7 +229,7 @@ again to fold/unfold; click a diff line to place the cursor,
 | `f` | filter the tree by file name |
 | `⌘f` | search the diff |
 | `⌘⇧f` | Find in Files across the project (see below) |
-| `Esc` | clear the applied filter; with no filter — ask to close the overlay |
+| `Esc` | clear the marks; then the applied filter; with neither — ask to close the overlay |
 | `q` `⌃c` | quit |
 
 **Diff focus** (`→`/`Tab` from the tree; `←`/`Tab`/`Esc` — back to the tree)
@@ -227,7 +238,7 @@ again to fold/unfold; click a diff line to place the cursor,
 |---|---|
 | `↑/↓` | move cursor over diff lines |
 | `g` / `G` | to the start / end of the diff |
-| `Enter` | on the `┈` separator — reveal hidden context lines |
+| `Enter` | on the `┈` separator — reveal the next 50 hidden context lines (the label says how many are left) |
 | `Enter` / `c` | comment on the line under the cursor (empty — delete one) |
 | `{` / `}` | jump to the previous / next comment (`●`) |
 | `w` | collect all comments into markdown, copy to the clipboard and clear them |
@@ -258,14 +269,15 @@ again to fold/unfold; click a diff line to place the cursor,
 | `a` | view mode: hunks only ↔ whole file |
 | `v` | pane view: unified diff ↔ final code (IDE-style) |
 | `⌘f`, `n`/`N` | search the diff and jump between matches |
-| `⌘c` | copy: in the tree — `@path` of the file/folder, in the diff — the selection / line under the cursor |
+| `⌘c` | copy: in the tree — `@path` of the file/folder (with marks — of every marked file), in the diff — the selection / line under the cursor |
 | `⌘shift+c` | copy `@path#L42` (in the tree — `@path`) |
 | `e` | open the file in the project IDE (`.idea`/`.vscode`/`.cursor`/`.zed`) or `$EDITOR` |
 
-`Esc` at the bottom of the cascade (the tree, no filter applied) doesn't close the
-overlay silently: a centered kitty-style dialog asks first — `y` / `Enter` / a click
-on **Yes** closes, `n` / `Esc` / **No** keeps it open, `←`/`→`/`Tab` switch the
-buttons. `q` and `⌃c` quit at once, dialog or not.
+`Esc` at the bottom of the cascade (the tree, no marks, no filter applied) doesn't
+close the overlay silently: a centered kitty-style dialog asks first — `y` / `Enter` /
+a click on **Yes** closes, `n` / `Esc` / **No** keeps it open, `←`/`→`/`Tab` switch the
+buttons. `⌃c` quits at once even over the dialog; `q` works only while the dialog
+isn't shown.
 
 File statuses (colored as in an IDE): `A` added — green, `M` modified — blue,
 `D` deleted — gray, `R` renamed — cyan, `?` untracked (new, not yet in git) —

@@ -7,6 +7,7 @@ point your config at the checkout, then restore the released build when you're
 done — all on your working `~/.config/kitty`:
 
 ```sh
+brew tap denoby/familiar https://github.com/DenoBY/familiar
 brew install denoby/familiar/familiar
 familiar enable --all          # everyday use — the released build
 
@@ -51,13 +52,21 @@ python3 tools/demo_stand.py --dir /tmp/familiar-demo    # --wipe to recreate
 Then launch a dedicated kitty instance pointed at the fake storage:
 
 ```sh
-CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude \
-  /Applications/kitty.app/Contents/MacOS/kitty --detach --directory /tmp/familiar-demo/repo
+FAMILIAR_THEME=ghostty CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude \
+  /Applications/kitty.app/Contents/MacOS/kitty --detach \
+  --config <checkout>/config/kitty.conf --directory /tmp/familiar-demo/repo
 ```
 
-(The environment variable must reach the kitty *process* — the kittens inherit
-it from there. Launching from a shell is the simplest way; an `env` line in
-`kitty.conf` works too but needs a full restart and edits your real config.)
+(The environment variables must reach the kitty *process* — the kittens inherit
+them from there, so launching from a shell is the simplest way. `--config` keeps
+the instance off your live `~/.config/kitty`: shots are taken in the default
+`ghostty` theme, and a personal `env FAMILIAR_THEME=darcula` baked into
+`familiar.conf` would otherwise repaint every frame.)
+
+All wiki frames are shot at a window of 150×45 cells (the gif is stitched from
+equally sized ones). The darcula frame is the exception: a second instance with
+`FAMILIAR_THEME=darcula` and one more `--config <checkout>/config/look/darcula.conf`
+after the first.
 
 Inside that window:
 

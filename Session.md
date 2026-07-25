@@ -3,14 +3,17 @@ English · [Русский](Session-(RU))
 Kitten for [kitty](https://sw.kovidgoyal.net/kitty/): a full-screen overlay for
 browsing and managing Claude Code sessions — right from the terminal, on a hotkey.
 
-It opens on the projects screen — every project from `~/.claude/projects` with its
-session count and live activity; the current one (by window `cwd`) is marked `(here)`:
+Called from a directory that is not a Claude project, it opens on the projects screen —
+every project from `~/.claude/projects` with its session count and live activity; the
+current one (by window `cwd`) is marked `(here)`. Called from a project folder, it goes
+straight to that project's sessions, and `Esc` steps back to the projects screen:
 
 <!-- SCREENSHOT img/session-projects.png
   Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
   Запуск:   CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude /Applications/kitty.app/Contents/MacOS/kitty --detach -d /tmp/familiar-demo/repo
   Окно:     150×45 ячеек, тема ghostty
-  Клавиши:  Cmd+Shift+S (экран проектов)
+  Клавиши:  Cmd+Shift+S → Esc (из папки repo кит открывается сразу на её сессиях,
+            Esc — шаг назад к экрану проектов)
   В кадре:  3 проекта — repo с пометкой (here) и «3 active», aurora, vega
 -->
 ![session — projects list](img/session-projects.png)
@@ -21,7 +24,7 @@ branch and message count; a renamed session keeps its custom title:
 
 <!-- SCREENSHOT img/session-list.png
   Стенд/Запуск: как выше
-  Клавиши:  Cmd+Shift+S → Enter на проекте repo
+  Клавиши:  Cmd+Shift+S (из папки repo кит сразу открывает её сессии)
   В кадре:  «Fix sunset rounding bug» busy (зелёный), «How does hour_angle…» waiting (жёлтый),
             ◆ фоновый агент bg busy, «release checklist» (custom-заголовок)
 -->
@@ -33,7 +36,7 @@ markdown answers with highlighted code:
 
 <!-- SCREENSHOT img/session-preview.png
   Стенд/Запуск: как выше
-  Клавиши:  Cmd+Shift+S → Enter на repo → `p` на «Fix sunset rounding bug» → `g` в начало
+  Клавиши:  Cmd+Shift+S → `p` на «Fix sunset rounding bug» → `g` в начало
   В кадре:  плашка промпта, сводка «Searched for 1 pattern, read 1 file»,
             Update(tests/test_core.py) с зелёным diff, красный Error у Bash(unittest),
             Update(sundial/core.py) с word-diff int→round, финальный ответ с код-блоком
@@ -46,12 +49,14 @@ markdown answers with highlighted code:
   inside it — the sessions of the selected project. The current project (by window `cwd`)
   is marked `(here)`.
 - **Live activity.** Shows which sessions are running **right now** and their
-  status (`busy` / `idle` / `waiting: permission prompt`) — the data source is
-  reliable, from the registry of live processes, not from file timestamps. Background
-  agents are marked separately (`◆`, `bg idle`): they cannot be resumed while they
-  run — see [How activity is determined](#how-activity-is-determined).
-- **Resume / fork.** `o` (or `Enter`) — a new tab with `claude --resume <id>` in the
-  project folder; `f` — the same, but `--fork-session` (fork the conversation without
+  status (`busy` / `idle` / `waiting`) — the data source is reliable, from the registry
+  of live processes, not from file timestamps. `waiting` means the session is waiting
+  for an answer — a permission prompt, for instance. Background agents are marked
+  separately (`◆`, `bg idle`): they cannot be resumed while they run — see
+  [How activity is determined](#how-activity-is-determined).
+- **Resume / fork.** `o` (or `Enter`) — `claude --resume <id>` in the project folder,
+  over the current window (an overlay; a split beside it if the window is already running
+  `claude`); `f` — the same, but `--fork-session` (fork the conversation without
   touching the original session).
 - **New session / continue.** `n` — a new `claude` in the folder (the project, or the
   session's project); `c` (on the projects screen) — `claude --continue` (resume the
@@ -59,7 +64,10 @@ markdown answers with highlighted code:
   the new session opens beside it in a split — that needs the `splits` layout
   from the [terminal config](Terminal-Config); on a stock kitty it just opens as a
   separate window instead (either way the running session isn't covered, and
-  nothing breaks).
+  nothing breaks). A free window is taken over by the session itself (an overlay), and
+  the session reports its working directory to kitty, so splits made from it (`Cmd+D` /
+  `Cmd+Shift+D`) open in the project folder. The session's window is titled
+  `claude · <project>`, the kitten's own window — `Session`.
 - **Worktree.** `w` — `claude --worktree <name>`: create an isolated git worktree and
   start a session in it (parallel work without touching the main working tree). The name
   is asked for in the input line; if empty, Claude generates it itself.
@@ -120,7 +128,7 @@ project / resume the session).
 | `w` | both | worktree (`claude --worktree`) + new session |
 | `c` | projects | continue (`claude --continue`) |
 | `a` | projects | show all sessions / `cli` only |
-| `o` | sessions | resume — new tab with `claude --resume` |
+| `o` | sessions | resume — `claude --resume` over the current window (a split if it is busy) |
 | `f` | sessions | fork — resume with `--fork-session` |
 | `p` | sessions | preview conversation (same as `→`) |
 | `r` | sessions | rename session |
@@ -131,7 +139,8 @@ project / resume the session).
 `Esc` at the bottom of the cascade (the project list, no filter applied) doesn't close
 the overlay silently: a centered kitty-style dialog asks first — `y` / `Enter` / a
 click on **Yes** closes, `n` / `Esc` / **No** keeps it open, `←`/`→`/`Tab` switch the
-buttons. `q` and `⌃c` quit at once, dialog or not.
+buttons. `⌃c` quits at once even over the dialog; `q` works only while the dialog
+isn't shown.
 
 **Preview**
 
@@ -150,6 +159,13 @@ buttons. `q` and `⌃c` quit at once, dialog or not.
 | `f` | fork (resume with `--fork-session`) |
 | `Esc` `←` | back |
 | `q` | quit |
+
+**While typing** (filter / search / rename / worktree name)
+
+| Key | Action |
+|---|---|
+| `←` `→`, `Home` / `End` | move the caret — insertion happens at the caret |
+| `Backspace` / `Delete` | erase before / after the caret |
 
 ## How activity is determined
 

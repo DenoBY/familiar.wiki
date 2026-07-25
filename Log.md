@@ -25,9 +25,12 @@ a branch graph, and a details panel are added.
 ## What it can do
 
 - **Commit list** of the current branch; the `a` toggle — show **all branches** (`--all`).
-- **Branch graph** on the left (`g` toggle) — colored merge/branch lanes, as in an IDE.
+- **Branch graph** on the left (`g` toggle) — colored merge/branch lanes, as in an IDE;
+  commits that aren't on any remote yet get bright green nodes — on any local branch,
+  not only the one `p` would push.
 - **Details panel** on the right (`i` toggle): full commit message, author, email,
   date, committer (if different), and the list of branches that contain the commit.
+  Shown in windows from 90 columns wide; in a narrower one `i` doesn't bring it up.
 - **Ref labels** in the row: local branches, `origin & name` (a collapsed local+remote pair),
   remotes, and tags — each in its own color.
 - **`git fetch`** straight from the overlay (`f`) — pull remotes and reread the list.
@@ -61,7 +64,8 @@ map cmd+shift+l kitten /path/to/familiar/plugins/log.py
 Unlike `familiar enable`, this bare map lacks the toggle-to-close behavior, the
 guard against re-opening the overlay on top of itself, the full-screen open
 from a split (the `stack`-layout switch), the Cyrillic key duplicates, and the
-`cmd+c` / `cmd+shift+c` pass-through for copying inside the overlay.
+`cmd+c` / `cmd+shift+c` / `cmd+f` pass-through for copying and search inside the
+overlay.
 
 ## Keys
 
@@ -83,6 +87,10 @@ from a split (the `stack`-layout switch), the Cyrillic key duplicates, and the
 | `Esc` | clear the applied filter; with no filter — ask to close the overlay |
 | `q` `⌃c` | quit |
 
+`f` and `p` run git without access to the kitten's terminal (closed stdin,
+`GIT_TERMINAL_PROMPT=0`): a remote that wants an interactive password won't ask for it
+and returns an error instead — you need a credential helper or an SSH key.
+
 **Commit file tree** (`Enter`/`→` from the list)
 
 | Key | Action |
@@ -101,7 +109,7 @@ from a split (the `stack`-layout switch), the Cyrillic key duplicates, and the
 |---|---|
 | `↑/↓` | cursor over diff lines |
 | `g` / `G` | to start / end of diff |
-| `Enter` | on the `┈` separator — expand hidden context lines |
+| `Enter` | on the `┈` separator — reveal the next 50 hidden lines; the label shows how many are still hidden |
 | `[` / `]` | previous / next change |
 | `PgUp` `PgDn` | scroll the diff |
 | `h` / `l` | horizontal scroll (long lines) |
@@ -116,10 +124,14 @@ from a split (the `stack`-layout switch), the Cyrillic key duplicates, and the
 `Esc` at the bottom of the cascade (the commit list, no filter applied) doesn't close
 the overlay silently: a centered kitty-style dialog asks first — `y` / `Enter` / a
 click on **Yes** closes, `n` / `Esc` / **No** keeps it open, `←`/`→`/`Tab` switch the
-buttons. `q` and `⌃c` quit at once, dialog or not.
+buttons. `⌃c` quits at once even over the dialog; `q` works only while the dialog
+isn't shown.
 
 **Mouse**: click a commit to select, click again to open; wheel scrolls the list.
-In the diff — as in review (click to place the cursor, click on `┈` to expand, select with `Shift` held).
+In the diff — as in review: click to place the cursor, click on `┈` to reveal the next
+50 lines, drag with the left button to select (inside a line — text, across lines — whole
+lines), then `⌘c`; `Shift` is only needed for kitty's own terminal selection over the
+mouse capture.
 Both panes have a scrollbar; the wheel scrolls the pane it's over, without moving the selection.
 
 File statuses and "noisy" folders — as in [review](Review). Unlike review, log is

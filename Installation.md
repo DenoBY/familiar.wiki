@@ -38,13 +38,17 @@ Pick how much to wire in:
 
 | Command | What it enables |
 |---|---|
-| `familiar enable --all` | all kittens **+** the [terminal config](Terminal-Config) (look, splits, tabs, Russian layout) — asks first, since it overrides your kitty settings |
+| `familiar enable --all` | all kittens **+** the [terminal config](Terminal-Config) (look, splits, tabs, Russian layout) |
 | `familiar enable --kittens` | all kittens only, leaves your terminal config untouched |
 | `familiar enable session review log` | only the named overlays (add `--terminal` for the terminal config too) |
 | `familiar enable --terminal` | only the terminal config, no kittens |
 | `familiar enable --all --theme darcula` | same as `--all`, but with the Darcula palette (JetBrains) instead of the default one — see [Themes](Themes) |
 | `familiar disable` | remove the familiar block (`--restore` reverts `kitty.conf` from the backup taken on first enable) |
 | `familiar status` | show what's currently enabled |
+
+Every mode that pulls in the terminal config — `--all`, `--terminal`, or
+`--terminal` next to kitten names — asks for confirmation first, since it
+overrides your kitty settings; `-y` / `--yes` skips the prompt for scripts.
 
 Cyrillic key duplicates (`S→ы`, `R→к`, `L→д`) for the Russian layout are
 generated automatically.
@@ -53,17 +57,26 @@ generated automatically.
 
 When a new release is tagged, a kitten lets you know: once a day it checks
 GitHub in the background and shows a one-time footer hint —
-`familiar X.Y.Z is out — brew upgrade familiar`. `familiar status` also prints
-the installed and the latest available version. Then:
+`familiar X.Y.Z is out — brew upgrade familiar`. `familiar status` prints the
+installed version, and its `latest:` line reads either `up to date` or the
+number of the new release with a `brew upgrade familiar` hint. Then:
 
 ```sh
 brew update && brew upgrade denoby/familiar/familiar   # Homebrew
 git pull                                               # clone
 ```
 
-No re-`enable` needed: the wired paths are stable across upgrades. Set
-`FAMILIAR_UPDATE_CHECK=0` in the environment to disable both the daily check
-and the hint.
+The wired paths are stable across upgrades — but the set of map lines in
+`~/.config/kitty/familiar.conf` belongs to the version that generated it: only
+`familiar enable` ever writes that file, `brew upgrade` and `git pull` leave it
+alone. So after an update that adds keys (the generator changed in 0.23.0 and
+0.24.0) re-run `familiar enable …` with the same arguments — `familiar status`
+shows the mode currently wired. Otherwise `Cmd+F` inside review/log is caught by
+kitty's `search_scrollback` instead of the kitten, and an overlay opened from a
+split takes the size of that split rather than the whole tab.
+
+Set `FAMILIAR_UPDATE_CHECK=0` in the environment to disable both the daily check
+and the hint; the `latest:` line then disappears from `familiar status` too.
 
 ## Uninstall / rollback
 
