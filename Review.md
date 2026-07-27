@@ -295,9 +295,12 @@ the index alike, and an untracked file is deleted from disk — irreversibly, gi
 copy of it. Nothing happens until you press `y`; `Enter`, `Esc` and every other key
 cancel.
 
-Noisy IDE folders (`.idea`, `.vscode`, `node_modules`, `__pycache__`, `dist`, `venv`,
-etc.) are hidden by default — as in an IDE; `u` shows them (and says how many). They are
-never staged by `+` while hidden.
+Noisy IDE folders (`.idea`, `.vscode`, `node_modules`, `__pycache__`, `venv`, etc.) are
+hidden by default — as in an IDE; `u` shows them (and says how many). They are never
+staged by `+` while hidden. Build-artifact names that source folders also use
+(`vendor`, `dist`, `build`, `target`, `coverage`) only count as noise at the root of the
+repository, so `vendor/laravel/…` stays hidden while Laravel's
+`resources/views/vendor/…` is shown.
 
 ## Working with Claude Code
 

@@ -6,7 +6,9 @@ browsing and managing Claude Code sessions — right from the terminal, on a hot
 Called from a directory that is not a Claude project, it opens on the projects screen —
 every project from `~/.claude/projects` with its session count and live activity; the
 current one (by window `cwd`) is marked `(here)`. Called from a project folder, it goes
-straight to that project's sessions, and `Esc` steps back to the projects screen:
+straight to that project's sessions, and `Esc` steps back to the projects screen; called
+from a window that is already running a session, it lands on that very session — the
+cursor sits on its row:
 
 <!-- SCREENSHOT img/session-projects.png
   Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
@@ -47,7 +49,10 @@ markdown answers with highlighted code:
 
 - **Projects → sessions navigation.** A list of projects (`~/.claude/projects`), and
   inside it — the sessions of the selected project. The current project (by window `cwd`)
-  is marked `(here)`.
+  is marked `(here)`. Opened from a window that is running a session, the kitten starts
+  on that session: kitty passes it the pid of the window's process, and the session is
+  found through the process tree — so a project with several live sessions still
+  resolves to the right one.
 - **Live activity.** Shows which sessions are running **right now** and their
   status (`busy` / `idle` / `waiting`) — the data source is reliable, from the registry
   of live processes, not from file timestamps. `waiting` means the session is waiting
