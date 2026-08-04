@@ -144,9 +144,11 @@ sets responsive. `e` opens the editor at the match, `⌘c` / `⌘⇧c` copy the 
 or a `@path#L42` reference for a Claude prompt. `Enter` on a match opens the
 file through review's own navigation: a changed file lands in its diff with
 the full review toolset (comments, staging, go to definition), any other
-opens read-only like go-to-definition, and `⌃o` goes back. `Esc` (or
-`Cmd+Shift+F` again) returns to the review exactly where you left it; the
-search pane itself is read-only.
+opens read-only like go-to-definition, and `⌃o` goes back. `Cmd+Shift+F`
+inside the mode reopens the query line with the current query — searching
+for the next thing takes the same shortcut that started the search. `Esc`
+returns to the review exactly where you left it; the search pane itself is
+read-only.
 
 <!-- SCREENSHOT img/review-find.png
   Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
@@ -155,7 +157,8 @@ search pane itself is read-only.
   Клавиши:  Cmd+Shift+R → Cmd+Shift+F (режим только изнутри) → набрать `angle`
             → Enter (фокус остаётся в дереве —
             вхождение на текущей строке подсвечено реверсом)
-  В кадре:  заголовок «find ‘angle’ — 9 matches in 3 files», дерево sundial с +4/+2/+3,
+  В кадре:  заголовок «find ‘angle’ — 9 matches in 3 files», дерево sundial со
+            счётчиками совпадений 4/2/3 (серые, без «+» — это не статистика диффа),
             core.py справа с подсвеченным совпадением, счётчик n/N 1/4 в футере
 -->
 ![review — Find in Files mode with live git grep](img/review-find.png)
@@ -167,7 +170,7 @@ search pane itself is read-only.
 | typing | live search from 2 characters |
 | `←` `→`, `Home` / `End` | move the caret (insertion, `Backspace` and forward `Delete` work at the caret) |
 | `Enter` | in the query line — keep the query; on a file — preview at the match; on a match line — open the file in review (`⌃o` back) |
-| `⌘f` | edit the query |
+| `⌘f`, `⌘⇧f` | edit the query (`⌘⇧f` from the query line leaves the mode) |
 | `n` / `N`, `[` / `]` | previous / next match |
 | `x` | regex mode on/off |
 | `r` | rescan (rerun the search) |
