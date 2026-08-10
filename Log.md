@@ -2,9 +2,10 @@ English · [Русский](Log-(RU))
 
 Kitten for [kitty](https://sw.kovidgoyal.net/kitty/): a git history overlay —
 a commit list screen (current branch or all branches, with a branch graph) and, for the
-selected commit, its changes in a two-pane view (file tree + unified diff), like in
-[review](Review), with syntax highlighting, search, and copy to the clipboard for
-pasting into a Claude prompt.
+selected commit, its changes on the very same review screen [review](Review) uses for
+uncommitted work — file tree + unified diff, syntax highlighting, line comments,
+go-to-definition, Find in Files, and copy to the clipboard for pasting into a Claude
+prompt.
 
 All branches (`a`) with the branch graph — a merged feature and an unmerged one —
 colored ref labels, and the details panel (`i`) with the full message and author:
@@ -19,8 +20,10 @@ colored ref labels, and the details panel (`i`) with the full message and author
 -->
 ![log — commit list with a branch graph and details panel](img/log.png)
 
-The two-pane diff mechanics are the same base class as review; here a commit list screen,
-a branch graph, and a details panel are added.
+The review screen is literally the same class as in review; log adds the commit list,
+the branch graph, and the details panel. The only difference is where the files come
+from: the commit snapshot rather than the working tree — so search and definitions land
+on the code as it was in that commit.
 
 ## What it can do
 
@@ -38,10 +41,15 @@ a branch graph, and a details panel are added.
 - **Copy hash** of the selected commit (`⌘c`) — for pasting into a prompt/command.
 - **Lazy loading**: commits are fetched in batches as you scroll down.
 - **Filter** (`/` or `⌘f`) — by subject, short hash, and author.
-- For the selected commit (`Enter` / `→`) — its changes relative to the first parent:
-  file tree + unified diff with syntax highlighting, word-diff, sticky header,
-  a "hunks only ↔ whole file" mode (`a`), jump between changes (`[` / `]`),
-  horizontal scroll (`h` / `l`), and search (`⌘f`, `n` / `N`).
+- For the selected commit (`Enter` / `→`) — its changes relative to the first parent on
+  the full review screen: file tree + unified diff with syntax highlighting, word-diff,
+  sticky header, a "hunks only ↔ whole file" mode (`a`), jump between changes
+  (`[` / `]`), horizontal scroll (`h` / `l`), and search (`⌘f`, `n` / `N`).
+- **Everything review can do with a diff** works on a commit too: line comments (`c`)
+  exported as markdown (`w`) or sent straight to Claude (`s`), go-to-definition
+  (`⌥`+click or `d`, `⌃o` back), Find in Files (`⌘⇧F`), file marks, the tree filter
+  (`f`), and opening a file in the editor (`e`). Definitions and matches are looked up
+  in the commit snapshot, so they agree with the diff on screen.
 - Russian keyboard layout for shortcuts (by key position).
 
 The project folder and git root are determined from the `cwd` of the window the hotkey is pressed in.
@@ -96,11 +104,17 @@ and returns an error instead — you need a credential helper or an SSH key.
 | Key | Action |
 |---|---|
 | `↑/↓` | navigate files (diff on the right updates) |
+| `⇧↑/⇧↓` | mark a range of files; `⇧`/`⌥`+click marks with the mouse |
 | `g` / `G` | first / last file |
+| `Home` / `End` | first / last row of the tree |
 | `Enter` `Space` | collapse/expand folder |
 | `→` `Tab` | go to diff |
+| `f` | filter the tree by file name |
+| `⌘⇧f` | Find in Files across the commit snapshot |
+| `e` | open the file in an editor |
+| `r` | reread the commit |
 | `u` | show/hide "noisy" folders (`.idea`, `node_modules`, …) |
-| `⌘c` | copy `@path` of the file/folder |
+| `⌘c` | copy `@path` of the file/folder (all marked ones, if any) |
 | `←` `Esc` | back to commit list |
 
 **Commit diff** (`→`/`Tab` from the tree)
@@ -109,9 +123,16 @@ and returns an error instead — you need a credential helper or an SSH key.
 |---|---|
 | `↑/↓` | cursor over diff lines |
 | `g` / `G` | to start / end of diff |
-| `Enter` | on the `┈` separator — reveal the next 50 hidden lines; the label shows how many are still hidden |
-| `[` / `]` | previous / next change |
+| `Enter` | on the `┈` separator — reveal the next 50 hidden lines; on a code line — comment it |
+| `c` | comment the line under the cursor (empty text deletes the comment) |
+| `{` / `}` | jump between commented lines |
+| `w` / `s` / `x` | copy the comments as markdown / send them to Claude / clear them |
+| `⌥`+click, `d` | go to the definition of the symbol (`d` — for a selected word) |
+| `⌃o` | back from a jump |
+| `[` / `]` | previous / next change (moves the focus into the diff) |
 | `PgUp` `PgDn` | scroll the diff |
+| `⌃u` / `⌃d` | scroll half a page |
+| `e` | open the file in an editor at the top visible line |
 | `h` / `l` | horizontal scroll (long lines) |
 | `a` | view mode: hunks only ↔ the whole file |
 | `v` | pane view: unified diff ↔ final code (IDE-style) |
@@ -134,8 +155,9 @@ lines), then `⌘c`; `Shift` is only needed for kitty's own terminal selection o
 mouse capture.
 Both panes have a scrollbar; the wheel scrolls the pane it's over, without moving the selection.
 
-File statuses and "noisy" folders — as in [review](Review). Unlike review, log is
-**read-only**: no comments, refresh, or opening in an editor.
+File statuses, "noisy" folders, comments, go-to-definition and Find in Files — all as in
+[review](Review). What log doesn't have is `+`/`-`: staging and reverting only make sense
+for the working tree, and a commit is already history.
 
 ## Working with Claude Code
 
@@ -145,6 +167,8 @@ From history it's easy to point Claude Code at a specific spot in the code:
   file (in the tree), or the **selection / line under the cursor** (in the diff).
 - `⌘shift+c` in the diff copies `@path/to/file.py#L42`, or `#L42-58` when a range of lines
   is selected with the mouse.
+- `c` leaves a comment on a line and `s` sends the whole set to the window under the
+  overlay as markdown — the export names the commit, so Claude knows what was reviewed.
 
 Paths are relative to the repository root, the way Claude Code expects them — it resolves
 `@path` against the directory it was started in. Land on a line in the diff →

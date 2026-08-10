@@ -247,7 +247,7 @@ terminal config enabled, `Shift` goes to the tree marks, not to kitty's own sele
 | `w` | collect all comments into markdown, copy to the clipboard and clear them |
 | `s` | collect the comments the same way, close the overlay and paste them into the window underneath |
 | `x` | delete all comments |
-| `[` / `]` | previous / next change |
+| `[` / `]` | previous / next change — shown with context, focus moves into the diff |
 | `d` | go to the definition of the selected word (also ⌥-click a symbol) |
 | `⌃o` | back after a go-to-definition jump |
 
