@@ -61,6 +61,8 @@ Details, install modes and uninstall: [Installation](Installation).
   full keymaps, Claude Code workflows.
 - [Terminal config](Terminal-Config) — the optional look/splits/tabs config and
   the Russian-layout fixes.
+- [Restore](Restore) — snapshots of the open windows, brought back on start and
+  on `Cmd+Shift+T`, with Claude Code sessions resumed where they were.
 - [Themes](Themes) — switching themes and writing your own.
 - [Development](Development) — hacking on familiar, tests, and the demo stand
   used for the screenshots in this wiki.
