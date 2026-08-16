@@ -143,6 +143,8 @@ in a Claude Code pane that is usually `caffeinate` or an MCP server binary,
 printed with its full path. Here the pane says which project and which status,
 a plain program is named without its path (`nvim src/main.py`), and a pane
 sitting at a shell prompt still closes in a single press, no question asked.
+Pressing `Cmd+W` again does nothing — the key that raised the question does
+not answer it; `esc` / `n` / `Ctrl+C` and the `No` button cancel.
 
 Enabled with the [terminal config](Terminal-Config), `keys/safety.conf` covers
 the rest: an OS window with more than one tab confirms on close.
