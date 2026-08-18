@@ -146,6 +146,11 @@ sitting at a shell prompt still closes in a single press, no question asked.
 Pressing `Cmd+W` again does nothing — the key that raised the question does
 not answer it; `esc` / `n` / `Ctrl+C` and the `No` button cancel.
 
+Answering `Yes` takes the whole pane with it. A session opened by the session
+kitten sits in an overlay over the shell it was called from, so closing just
+the overlay used to leave that shell behind — an empty pane where the session
+was. Now the split (or the tab, if it was the last split) goes as well.
+
 Enabled with the [terminal config](Terminal-Config), `keys/safety.conf` covers
 the rest: an OS window with more than one tab confirms on close.
 
