@@ -97,9 +97,11 @@ The project folder and git root are determined from the `cwd` of the window the 
 it is defined. The jump happens **inside the viewer** with a back stack (`⌃o` to
 return): a definition in a changed file opens its diff, a definition in an
 unchanged file opens read-only. When a symbol has several definitions a picker
-lists them (`1`–`9` or click to choose).
+lists them (`1`–`9` or click to choose); `Esc` or a click outside the list
+closes it, and a digit with no candidate behind it leaves it open.
 
 <!-- SCREENSHOT img/review-goto.png
+  Требуется: familiar lsp install python (иначе прыжка не будет)
   Стенд/Запуск: как выше
   Клавиши:  Cmd+Shift+R → sundial/core.py → Tab в дифф → ⌥-клик по `normalize_degrees`
             (строка solar_noon) — прыжок в sundial/utils.py
@@ -107,21 +109,45 @@ lists them (`1`–`9` or click to choose).
 -->
 ![review — go to definition jumped into an unchanged file](img/review-goto.png)
 
-Resolution is context-aware: `obj.name`, `$this->name` and `Class::name`
-prefer methods (`?->`, `static::` and Ruby `Foo::Bar` are understood too),
-`name(` prefers declarations. `self`/`$this`/`static` methods are looked up in
-the current file first. Imported names are resolved to the exact file via the
-current file's imports (Python `from a.b import x` / relative `.`/`..`; JS/TS
-`import`/`require` with extension and `index` resolution; PHP `use` via composer
-PSR-4, incl. `enum`; Go package symbols via `go.mod`) — and so are receivers: a
-call through an imported class or module (`Order::create()`, `mod.func()`,
-`Api.get()`) jumps straight into its file. Everything else falls back to
-`git grep` over the source files of the click's language (then all source
-files), new untracked files included — no index or language server needed.
-The repo-wide search runs in a background thread: the overlay keeps
-redrawing, the footer shows `searching for '<symbol>'…`, and a second
-⌥-click is ignored until it is done. If git fails or hits the timeout, its
-error is shown instead of a confident "no definition for '<symbol>'".
+Definitions come from a **language server**, so the answer knows the language:
+inheritance, traits, imports and return types. `$this->belongsTo(...)` in a
+Laravel model lands in the trait that declares it — inside `vendor/`, which
+`.gitignore` hides from git entirely — and `->withTrashed()` chained after it
+resolves through the type the previous call returned.
+
+Targets outside the repository (a framework class in `vendor/`, a module in the
+standard library) open read-only by their absolute path.
+
+The server starts as soon as a file is on screen, not on the first click, so it
+indexes while you read the diff. Until it is ready the footer shows progress —
+a percentage when the server reports one, otherwise elapsed time and the growing
+index cache. The index is kept on disk (`~/.cache/familiar/lsp/index`), so only
+the very first run on a project is slow; later ones start in well under a
+second. Nothing stays running in the background: servers live exactly as long as
+the overlay.
+
+Two cases cannot be answered by the position on screen. A **removed line** has
+no document any server holds, and **browsing a commit** in `log` shows text that
+is not what is on disk — feeding that to the server would poison its index.
+Browsing a commit therefore resolves against the working-tree version of the
+same file, carrying the line number over, so the answer is still exact. When
+even that is impossible — the file is gone, or the identifier moved — a
+project-wide symbol search takes over and its results land in the same picker. No editor does better here — VS Code has had the same gap in
+its diff view [since 2017](https://github.com/microsoft/vscode/issues/34034).
+
+Servers are installed per language:
+
+```
+familiar lsp status              # what is configured and what is found
+familiar lsp install php         # intelephense, pyright, gopls, …
+familiar lsp warm php            # index a big project up front
+```
+
+`familiar enable review` offers to install what is missing. A language with no
+server gets no navigation at all — `familiar lsp status <language>` prints a
+registry block to copy into `~/.config/familiar/lsp.conf`. See
+[Installation](Installation#language-servers) for the registry and its three
+levels.
 
 ⌘-click is not possible: the terminal mouse protocol carries only
 Shift/Alt/Ctrl, never Cmd, so the trigger is ⌥-click. The pointer turns into a
@@ -267,7 +293,7 @@ terminal config enabled, `Shift` goes to the tree marks, not to kitty's own sele
 
 | Key | Action |
 |---|---|
-| `PgUp` `PgDn` | scroll the diff (also `Ctrl+U` / `Ctrl+D`) |
+| `PgUp` `PgDn` | scroll the diff |
 | `h` / `l` | horizontal scroll of the diff (long lines) |
 | `a` | view mode: hunks only ↔ whole file |
 | `v` | pane view: unified diff ↔ final code (IDE-style) |

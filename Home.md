@@ -3,7 +3,8 @@ English · [Русский](Home-(RU))
 Keyboard-driven overlays for the [kitty](https://sw.kovidgoyal.net/kitty/)
 terminal, built around a Claude Code workflow — a session manager for your AI
 agents, a git working-tree reviewer with project-wide Find in Files, and a
-git-log/diff browser. Pure Python standard library plus a bundled Pygments — nothing to install. macOS only.
+git-log/diff browser. Pure Python standard library plus a bundled Pygments — nothing to install
+beyond a language server if you want go to definition. macOS only.
 
 > A *familiar* is a helper spirit in a cat's shape — fitting for a set of kitty
 > kittens that tend your coding agents.
@@ -35,6 +36,7 @@ Each kitten is a full-screen overlay opened by a hotkey:
 brew tap denoby/familiar https://github.com/DenoBY/familiar
 brew install denoby/familiar/familiar
 familiar enable --all
+familiar lsp install python      # a server per language, for go to definition
 ```
 
 Reload the kitty config (`Cmd+Ctrl+,`) and press `Cmd+Shift+S` / `R` / `L` (inside review, `Cmd+Shift+F` switches to Find in Files).
@@ -53,6 +55,10 @@ Details, install modes and uninstall: [Installation](Installation).
   Python: the standard library plus a copy of Pygments shipped with familiar
   (`plugins/vendor`). Without it, syntax highlighting falls back to a built-in
   regex lexer.
+- **A language server per language** — only for go to definition in `review`
+  and `log`. `familiar lsp install <language>` puts one in place; without it
+  the rest of both kittens works as usual. See
+  [Installation](Installation#language-servers).
 
 ## Wiki map
 

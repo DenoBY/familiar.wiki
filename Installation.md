@@ -54,6 +54,43 @@ overrides your kitty settings; `-y` / `--yes` skips the prompt for scripts.
 Cyrillic key duplicates (`S→ы`, `R→к`, `L→д`) for the Russian layout are
 generated automatically.
 
+## Language servers
+
+Go to definition in `review` and `log` is answered by a language server, so it
+needs one per language. `familiar enable review` offers to install what is
+missing; you can also do it directly:
+
+```
+familiar lsp status              # what is configured, what is found
+familiar lsp install php python  # brew or npm, per the registry
+familiar lsp warm php            # index a project up front, with progress
+familiar lsp clean               # drop cached indexes, keep the servers
+```
+
+Servers installed through npm live under `~/.cache/familiar/lsp/servers`;
+indexes live beside them in `~/.cache/familiar/lsp/index` and survive restarts,
+which is what makes the second and every later start fast. Nothing runs in the
+background between sessions.
+
+### The registry
+
+Which server serves which language is declared in `config/lsp.conf` — 27
+languages ship out of the box, from PHP, Python, TypeScript/JS, Go, Rust and
+Java to Elixir, Haskell, Scala, Clojure, Terraform, Markdown and the web stack
+(Vue, Svelte, Dockerfile, YAML, JSON/HTML/CSS). Three levels are merged, field by field,
+the nearest one winning:
+
+1. the built-in `config/lsp.conf`
+2. `~/.config/familiar/lsp.conf` — yours
+3. `<repo>/.familiar/lsp.conf` — this project's
+
+So you can point one project at a different server, pin a monorepo to a single
+root (`roots-mode git`), or switch PHP from intelephense to the MIT-licensed
+phpactor by moving one `disabled yes` line. A block can also list `shebang` names, which is how files
+with no extension (`bin/familiar`, git hooks) find their server. To add a
+language that is not listed, `familiar lsp status <language>` prints a block to
+copy and fill in.
+
 ## Updating
 
 When a new release is tagged, a kitten lets you know: once a day it checks

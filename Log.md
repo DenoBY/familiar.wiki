@@ -22,8 +22,10 @@ colored ref labels, and the details panel (`i`) with the full message and author
 
 The review screen is literally the same class as in review; log adds the commit list,
 the branch graph, and the details panel. The only difference is where the files come
-from: the commit snapshot rather than the working tree — so search and definitions land
-on the code as it was in that commit.
+from: the commit snapshot rather than the working tree — so search lands on the code as
+it was in that commit. Definitions are the exception: they resolve against the
+working-tree version of the same file, which is the one the language server has
+indexed — see [Go to definition](Review#go-to-definition).
 
 ## What it can do
 
@@ -131,7 +133,6 @@ and returns an error instead — you need a credential helper or an SSH key.
 | `⌃o` | back from a jump |
 | `[` / `]` | previous / next change (moves the focus into the diff) |
 | `PgUp` `PgDn` | scroll the diff |
-| `⌃u` / `⌃d` | scroll half a page |
 | `e` | open the file in an editor at the top visible line |
 | `h` / `l` | horizontal scroll (long lines) |
 | `a` | view mode: hunks only ↔ the whole file |
