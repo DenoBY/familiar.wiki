@@ -54,7 +54,36 @@ indexed — see [Go to definition](Review#go-to-definition).
   in the commit snapshot, so they agree with the diff on screen.
 - Russian keyboard layout for shortcuts (by key position).
 
-The project folder and git root are determined from the `cwd` of the window the hotkey is pressed in.
+The project folder and git root are determined from the `cwd` of the window the hotkey
+is pressed in. If that folder is not a repository but holds several, log shows all of
+them — see [Several repositories in one folder](#several-repositories-in-one-folder).
+
+## Several repositories in one folder
+
+Opened from a folder of independent repositories, log merges their commits into one feed
+ordered by time. The repository name and the age of the commit get their own columns:
+
+```
+~/Projects/yr · 3 repos · current branches (137+)
+
+  api    b66aeda   1h  pin formula to v0.33.0
+  web    3f1c2d9   4h  fix cart total rounding
+  api    5c1b63e   1d  go-to-definition via LSP
+  infra  aa71e08   1d  bump runner to macos-15
+```
+
+Scrolling down only ever appends — a repository read up to some date cannot slip older
+commits into what you have already passed. The filter (`/`) matches the repository name
+too, so typing `web` leaves that repository's history alone on screen.
+
+The branch graph is off here: independent repositories share no history to draw. Press
+`R`, pick a repository, and both the graph and the usual single-repository layout come
+back; `Esc` releases the focus.
+
+`f` fetches every repository at once and reports which ones failed. `p` still pushes one
+repository — the one the selected commit belongs to, and its name is in the confirmation.
+Opening a commit (`Enter`) shows it exactly as before: one commit always belongs to one
+repository.
 
 ## Setup
 
@@ -91,7 +120,8 @@ overlay.
 | `f` | `git fetch` — pull remotes and reread |
 | `p` | `git push` the current branch; asks `y` to confirm. A branch with no upstream is created on `origin` and bound to it. Shown only while something is unpushed |
 | `a` | current branch ↔ all branches (`--all`) |
-| `g` | branch graph on/off |
+| `R` | focus one repository (only when the folder holds several) |
+| `g` | branch graph on/off (needs a single repository) |
 | `i` | details panel on/off |
 | `/` `⌘f` | filter by subject / hash / author |
 | `Esc` | clear the applied filter; with no filter — ask to close the overlay |

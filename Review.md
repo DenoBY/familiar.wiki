@@ -87,9 +87,78 @@ Plus a third view (`v`) — **final code**, the way an IDE shows it: the whole f
   `vim` in a new tab (in which case the overlay closes — a terminal editor needs a terminal).
 - **Search the diff** (`⌘f`, navigate with `n` / `N`) with match highlighting.
 - **Find in Files** (`Cmd+Shift+F`) — live project-wide `git grep`, see below.
+- **The whole work of a branch** (`b`) — compare with the base branch instead of
+  `HEAD`: committed and uncommitted changes in one diff, see below.
 - Filter the tree by file name (`f`), Russian keyboard layout for shortcuts.
 
-The project folder and git root are determined from the `cwd` of the window the hotkey was pressed in.
+The project folder and git root are determined from the `cwd` of the window the hotkey
+was pressed in. If that folder is not a repository but holds several, review shows them
+all — see [Several repositories in one folder](#several-repositories-in-one-folder).
+
+## The whole work of a branch
+
+By default review shows the working tree: what is not committed yet. Press `b` and
+it compares against the branch you diverged from instead — everything the branch
+has done, committed and uncommitted alike, as one diff:
+
+```
+ ~/Projects/yr · 2 repos · vs master (4)
+▾ api  feature/discounts  3 files  +3 −1
+  ▾ src  2
+      app.ts                         +1 −1     ← committed in the branch
+      discount.ts                       +1     ← committed in the branch
+    README.md                           +1     ← not committed yet
+▾ web  master  1 file  +1
+    README.md                           +1
+```
+
+The base is whatever `origin/HEAD` points at, otherwise the first of
+`main`, `master`, `develop` that exists; the comparison starts at the point the
+branch diverged (`git merge-base`), so commits that landed on the base afterwards
+do not pollute the diff. On the base branch itself there is nothing to compare
+with, and the kitten says so.
+
+In a folder of several repositories each one uses its own base, and a repository
+that sits on its base keeps showing its working tree — so the screen stays useful
+even when only one project is on a feature branch.
+
+Staging (`+`) and reverting (`-`) are held back while comparing: they act on the
+working tree, and in this view it is not obvious what would be touched. `b`
+switches back.
+
+## Several repositories in one folder
+
+Open review from a folder that holds independent repositories — `~/Projects/yr` with
+`api`, `web` and `infra` inside — and all of them show up in one tree. Repositories are
+the top level: each row carries its branch, how many files changed and the total
+`+N −M`; a repository with nothing to show gets no row at all.
+
+```
+▾ api    main       3 files  +34 −7
+    src/routes.ts                +12 −3
+    src/db.ts                    +22 −4
+  ▸ Unversioned Files  1 file
+▾ web    feat/cart  1 file   +8  −1
+    app/page.tsx                 +8  −1
+```
+
+Everything below the repository row belongs to that repository. `+` stages, `-` reverts
+and the diff reads exactly the repository the file came from, so two files with the same
+relative path in different repositories never mix — their marks and comments stay apart
+too. Copied mentions carry the prefix (`@api/src/routes.ts`), which is what Claude Code
+needs to open them from the folder you launched the kitten in.
+
+`R` focuses one repository: pick it by the key next to it — digits first, then letters
+once they run out — and the tree collapses to it alone, as if it were the only one.
+`Esc` releases the focus, `0` in the menu brings everyone back.
+Inside an ordinary repository `R` keeps its old meaning — refresh.
+
+Repositories are looked for two levels deep, skipping hidden folders and artifacts
+(`node_modules`, `vendor`, …); a repository nested inside one already found is left to
+git itself. At most 24 are shown, and the kitten says so when it finds more.
+
+Find in Files searches every repository in view (or just the focused one), and
+go-to-definition starts a language server per repository, lazily.
 
 ## Go to definition
 
@@ -256,6 +325,8 @@ terminal config enabled, `Shift` goes to the tree marks, not to kitty's own sele
 | `r` | rescan changes (refresh) |
 | `u` | show/hide noisy folders (`.idea`, `node_modules`, `__pycache__`, …) |
 | `f` | filter the tree by file name |
+| `R` | focus one repository (only when the folder holds several) |
+| `b` | compare with the base branch: the whole work of the branch |
 | `⌘f` | search the diff |
 | `⌘⇧f` | Find in Files across the project (see below) |
 | `Esc` | clear the marks; then the applied filter; with neither — ask to close the overlay |
@@ -381,3 +452,7 @@ have I changed since the last commit".
 
 For untracked files and for a repository without commits the "before" side is empty:
 the whole file shows up as added.
+
+With `b` the "before" side becomes the point the branch diverged from its base
+(`git merge-base`) instead of `HEAD`, and the list is `git diff <base>` plus
+untracked — the question turns into "what has this branch done so far".
