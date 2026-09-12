@@ -39,26 +39,23 @@ python3 -m unittest discover -s tests -t tests
 
 ## Иконка приложения
 
-Исходник — `config/icon/familiar.svg`; из него генерируются `kitty.app.icns`
-(его `familiar enable` кладёт в каталог конфига kitty) и `familiar.png` (логотип
-в README) — через `librsvg` и `iconutil`:
+Исходник — `config/icon/familiar.svg`; из него собираются `kitty.app.icns` (его
+`familiar enable` кладёт в каталог конфига kitty) и `familiar.png` (логотип в
+README):
 
 ```sh
-brew install librsvg
-cd /path/to/familiar && rm -rf /tmp/familiar.iconset && mkdir /tmp/familiar.iconset
-for spec in "16 icon_16x16" "32 icon_16x16@2x" "32 icon_32x32" "64 icon_32x32@2x" \
-            "128 icon_128x128" "256 icon_128x128@2x" "256 icon_256x256" \
-            "512 icon_256x256@2x" "512 icon_512x512" "1024 icon_512x512@2x"; do
-  size=${spec%% *}; name=${spec##* }
-  rsvg-convert -w $size -h $size config/icon/familiar.svg -o /tmp/familiar.iconset/$name.png
-done
-iconutil -c icns /tmp/familiar.iconset -o config/icon/kitty.app.icns
-rsvg-convert -w 512 -h 512 config/icon/familiar.svg -o config/icon/familiar.png
+brew install librsvg          # даёт rsvg-convert; iconutil есть в macOS
+python3 tools/build_icon.py
 ```
 
+В icns попадает **не** голый арт: macOS рисует squircle в 824 px из холста
+1024, и иконка на весь холст выглядит в Dock крупнее соседних. `build_icon.py`
+добавляет эти поля (замер совпадает с системными иконками: содержимое — 0.805
+холста, поля 25 px при 256×256); в png для README холст остаётся полным.
+
 Свою иконку `disable` узнаёт побайтовым сравнением с исходником, поэтому
-пересобирай оба файла вместе: `.icns`, не совпавший с установленным, останется
-на месте как «поставленный пользователем».
+пересобирай и коммить оба файла вместе: `.icns`, не совпавший с установленным,
+останется на месте как «поставленный пользователем».
 
 ## Демо-стенд
 

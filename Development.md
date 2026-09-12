@@ -41,24 +41,22 @@ What's covered is in `tests/README.md` in the repo. Style is checked with
 
 `config/icon/familiar.svg` is the source; `kitty.app.icns` (what `familiar
 enable` copies into the kitty config directory) and `familiar.png` (the logo in
-the README) are generated from it with `librsvg` + `iconutil`:
+the README) are built from it:
 
 ```sh
-brew install librsvg
-cd /path/to/familiar && rm -rf /tmp/familiar.iconset && mkdir /tmp/familiar.iconset
-for spec in "16 icon_16x16" "32 icon_16x16@2x" "32 icon_32x32" "64 icon_32x32@2x" \
-            "128 icon_128x128" "256 icon_128x128@2x" "256 icon_256x256" \
-            "512 icon_256x256@2x" "512 icon_512x512" "1024 icon_512x512@2x"; do
-  size=${spec%% *}; name=${spec##* }
-  rsvg-convert -w $size -h $size config/icon/familiar.svg -o /tmp/familiar.iconset/$name.png
-done
-iconutil -c icns /tmp/familiar.iconset -o config/icon/kitty.app.icns
-rsvg-convert -w 512 -h 512 config/icon/familiar.svg -o config/icon/familiar.png
+brew install librsvg          # provides rsvg-convert; iconutil ships with macOS
+python3 tools/build_icon.py
 ```
 
+The icns is **not** the plain artwork: macOS icons draw their squircle in 824 px
+of a 1024 px canvas, and an icon filling the whole canvas looks bigger than its
+neighbours in the Dock. `build_icon.py` wraps the art in those margins (the
+measured result matches the system icons: content 0.805 of the canvas, 25 px
+margins at 256×256); the README png keeps the full canvas.
+
 `disable` recognises its own icon by comparing the bytes with the source, so
-regenerate both files together — an `.icns` that no longer matches what was
-installed is left in place as "the user's own".
+regenerate and commit both files together — an `.icns` that no longer matches
+what was installed is left in place as "the user's own".
 
 ## The demo stand
 
