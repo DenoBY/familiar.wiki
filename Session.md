@@ -81,6 +81,12 @@ markdown answers with highlighted code:
   File edits show as `⏺ Update(tests/x.py)` with a summary and a coloured diff, a file
   read as `⎿ Read 402 lines`, and leaving plan mode as `⏺ Updated plan` with the plan
   in a frame.
+  A background agent reads as `⎿ Running in background`, and its report — which arrives
+  long after the call — says whose task it was and how it ended:
+  `⎿ Agent(Audit moon phase rounding) finished` with the agent's summary under it.
+  Background commands and monitors report the same way. A call the user refused shows as
+  `⎿ Rejected by user`, an interrupted turn as `⎿ Interrupted by user`, and MCP tools
+  keep Claude Code's naming (`tinkerwell - evaluate-remote-php-code`).
   Claude's answers render markdown (bold, italic, inline code, headings, lists,
   tables) with syntax-highlighted code blocks. Long output is folded (`… +N lines`);
   `Ctrl+o` expands all of it. Exploration calls — searching, reading, listing — collapse
