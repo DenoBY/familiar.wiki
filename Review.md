@@ -69,6 +69,15 @@ Plus a third view (`v`) — **final code**, the way an IDE shows it: the whole f
   `HEAD` (both the working tree and the index). Asks for confirmation first: only `y`
   goes through. Untracked files have nothing to revert to, so they are **deleted**, and
   the prompt says so.
+- **Revert one block** (`»`) — every block of changes carries a marker on the left margin
+  of the diff, in both views; click it and just those lines go back to their committed
+  version, while the rest of the file's edits stay. It acts right away, without a
+  question — there is no undo, so the marker is the only thing that answers a click, and
+  the line number next to it still opens a comment. A block that was already staged leaves
+  the index together with the working tree, so it will not come back with the commit and
+  the file drops out of the tree once its last block is rolled back. New files and the
+  comparison with the base branch have no markers; a file that changed on disk since the
+  diff was drawn is left alone until `r` refreshes it.
 - **Sticky header**: while scrolling, the enclosing function/class is pinned at the top.
 - **Horizontal scroll** for long lines (`h` / `l`).
 - **Scrollbars** in both panes; the mouse wheel scrolls the pane it's over, without
@@ -122,9 +131,9 @@ In a folder of several repositories each one uses its own base, and a repository
 that sits on its base keeps showing its working tree — so the screen stays useful
 even when only one project is on a feature branch.
 
-Staging (`+`) and reverting (`-`) are held back while comparing: they act on the
-working tree, and in this view it is not obvious what would be touched. `b`
-switches back.
+Staging (`+`) and reverting (`-`, including the `»` markers in the diff) are held back
+while comparing: they act on the working tree, and in this view it is not obvious what
+would be touched. `b` switches back.
 
 ## Several repositories in one folder
 
@@ -306,7 +315,8 @@ lines for comments). Switch with `Tab` or the arrows `←` (tree) / `→` (diff)
 again to fold/unfold; ⇧-click a tree row to mark the whole range from the anchor,
 ⌥-click one to toggle the mark on that file or folder (the cursor stays put);
 click a diff line to place the cursor, **double-click a word** to select just that word
-(for copy); click a **line number** to comment on that line; ⌥-click a symbol — go to
+(for copy); click a **line number** to comment on that line; click the `»` marker on the
+left margin of a block to revert that block; ⌥-click a symbol — go to
 its definition; click the `┈` separator to reveal the next 50 hidden lines.
 (Text in the diff is selected by dragging the mouse and copied with `⌘c`; with the
 terminal config enabled, `Shift` goes to the tree marks, not to kitty's own selection.)
