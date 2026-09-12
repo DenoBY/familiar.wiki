@@ -32,6 +32,12 @@ in the repo under `config/` and is **optional**: the kittens run on any kitty.
   thing they are, not as a bare "kitty".
 - **Splits** — Ghostty-style panes (`splits.conf`).
 - **Titlebar** — tinted to the terminal background (macOS).
+- **App icon** — the familiar mascot: a kitty peeking out of a terminal.
+  `familiar enable` copies it to `kitty.app.icns` in the kitty config
+  directory, where kitty picks it up at startup; `--no-icon` keeps kitty's own
+  and `familiar disable` puts it back (see
+  [Installation](Installation#uninstall--rollback)). The icon needs a full
+  restart, and the Dock may need a `killall Dock` to drop its cached copy.
 
 ## Requirements
 

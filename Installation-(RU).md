@@ -43,6 +43,7 @@ kitty. (`Ctrl+Shift+F5` — это *Linux*-дефолт перезагрузки
 | `familiar enable --terminal` | только конфиг терминала, без китов |
 | `familiar enable --all --theme darcula` | то же, что `--all`, но с палитрой Darcula (JetBrains) вместо дефолтной — см. [Темы](Themes-(RU)) |
 | `familiar enable … --restore-session` | добавить [restore](Restore-(RU)) к любому набору (`--no-restore-session` убирает его из `--all`) |
+| `familiar enable … --icon` | поставить kitty иконку familiar (`--no-icon` оставит родную; с конфигом терминала включено по умолчанию) |
 | `familiar disable` | снять familiar-блок (`--restore` вернёт `kitty.conf` из копии, снятой при первом enable) |
 | `familiar status` | показать, что подключено сейчас |
 
@@ -117,13 +118,21 @@ review/log перехватит сам kitty (`search_scrollback`) вместо 
 
 ## Удаление / откат
 
-`familiar` только дописывает размеченный блок в твой `kitty.conf` и кладёт рядом
-`familiar.conf` — больше ничего не трогает, поэтому снимается чисто:
+`familiar` только дописывает размеченный блок в твой `kitty.conf`, кладёт рядом
+`familiar.conf` и — вместе с конфигом терминала — `kitty.app.icns` (иконку
+приложения, которую kitty читает из каталога конфига); больше ничего не трогает,
+поэтому снимается чисто:
 
 ```sh
-familiar disable            # убрать familiar-блок + familiar.conf
+familiar disable            # убрать familiar-блок + familiar.conf + иконку
 familiar disable --restore  # ...и вернуть kitty.conf из копии
 ```
+
+Иконку `disable` убирает, только пока она та самая, что поставил familiar, —
+kitty возвращается к своей. Своя иконка, стоявшая до familiar, лежит в
+`kitty.app.icns.familiar.bak` и возвращается на место; ту, что подменил сам
+после enable, familiar не трогает. Dock кэширует иконки приложений — если после
+перезапуска kitty висит старая, помогает `killall Dock`.
 
 При **первом** `enable` `familiar` один раз копирует `kitty.conf` в
 `kitty.conf.familiar.bak` (состояние «до familiar»). `--restore` возвращает его

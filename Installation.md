@@ -44,6 +44,7 @@ Pick how much to wire in:
 | `familiar enable --terminal` | only the terminal config, no kittens |
 | `familiar enable --all --theme darcula` | same as `--all`, but with the Darcula palette (JetBrains) instead of the default one — see [Themes](Themes) |
 | `familiar enable … --restore-session` | add [restore](Restore) to any selection (`--no-restore-session` drops it from `--all`) |
+| `familiar enable … --icon` | use the familiar app icon for kitty (`--no-icon` keeps kitty's own; on by default with the terminal config) |
 | `familiar disable` | remove the familiar block (`--restore` reverts `kitty.conf` from the backup taken on first enable) |
 | `familiar status` | show what's currently enabled |
 
@@ -118,13 +119,21 @@ and the hint; the `latest:` line then disappears from `familiar status` too.
 
 ## Uninstall / rollback
 
-`familiar` only ever adds a fenced block to your `kitty.conf` and writes a
-`familiar.conf` beside it — nothing else is touched, so removal is clean:
+`familiar` only ever adds a fenced block to your `kitty.conf`, writes a
+`familiar.conf` beside it and — with the terminal config — a `kitty.app.icns`
+(the app icon kitty reads from the config directory); nothing else is touched,
+so removal is clean:
 
 ```sh
-familiar disable            # drop the familiar block + familiar.conf
+familiar disable            # drop the familiar block + familiar.conf + the icon
 familiar disable --restore  # ...and restore kitty.conf from the backup
 ```
+
+`disable` removes the icon only while it is still the one familiar installed,
+so kitty goes back to its own; an icon of your own from before is kept in
+`kitty.app.icns.familiar.bak` and put back, and one you dropped in yourself
+afterwards is left alone. The Dock caches app icons — if the old one lingers
+after kitty restarts, run `killall Dock`.
 
 On the **first** `enable`, `familiar` copies your `kitty.conf` once to
 `kitty.conf.familiar.bak` (the pre-familiar state). `--restore` puts it back

@@ -37,7 +37,31 @@ python3 -m unittest discover -s tests -t tests
 Что покрыто — в `tests/README.ru.md` в репозитории. Стиль проверяет
 `ruff check .` (настроен в `pyproject.toml`).
 
+## Иконка приложения
+
+Исходник — `config/icon/familiar.svg`; из него генерируются `kitty.app.icns`
+(его `familiar enable` кладёт в каталог конфига kitty) и `familiar.png` (логотип
+в README) — через `librsvg` и `iconutil`:
+
+```sh
+brew install librsvg
+cd /path/to/familiar && rm -rf /tmp/familiar.iconset && mkdir /tmp/familiar.iconset
+for spec in "16 icon_16x16" "32 icon_16x16@2x" "32 icon_32x32" "64 icon_32x32@2x" \
+            "128 icon_128x128" "256 icon_128x128@2x" "256 icon_256x256" \
+            "512 icon_256x256@2x" "512 icon_512x512" "1024 icon_512x512@2x"; do
+  size=${spec%% *}; name=${spec##* }
+  rsvg-convert -w $size -h $size config/icon/familiar.svg -o /tmp/familiar.iconset/$name.png
+done
+iconutil -c icns /tmp/familiar.iconset -o config/icon/kitty.app.icns
+rsvg-convert -w 512 -h 512 config/icon/familiar.svg -o config/icon/familiar.png
+```
+
+Свою иконку `disable` узнаёт побайтовым сравнением с исходником, поэтому
+пересобирай оба файла вместе: `.icns`, не совпавший с установленным, останется
+на месте как «поставленный пользователем».
+
 ## Демо-стенд
+
 
 Все скриншоты этой wiki сняты на воспроизводимом **демо-стенде**: сгенерированный
 git-репозиторий с фотогеничной историей и незакоммиченными правками (для
