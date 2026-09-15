@@ -37,7 +37,9 @@ indexed — see [Go to definition](Review#go-to-definition).
   date, committer (if different), and the list of branches that contain the commit.
   Shown in windows from 90 columns wide; in a narrower one `i` doesn't bring it up.
 - **Ref labels** in the row: local branches, `origin & name` (a collapsed local+remote pair),
-  remotes, and tags — each in its own color.
+  remotes, and tags. With the graph on, the hash and the labels take the color of the
+  commit's line, so you can tell which branch sits on which line; with it off, each
+  label type has its own color.
 - **`git fetch`** straight from the overlay (`f`) — pull remotes and reread the list.
 - **`git push`** (`p`) — push the current branch after a `y` confirmation.
 - **Copy hash** of the selected commit (`⌘c`) — for pasting into a prompt/command.
@@ -179,7 +181,8 @@ click on **Yes** closes, `n` / `Esc` / **No** keeps it open, `←`/`→`/`Tab` s
 buttons. `⌃c` quits at once even over the dialog; `q` works only while the dialog
 isn't shown.
 
-**Mouse**: click a commit to select, click again to open; wheel scrolls the list.
+**Mouse**: click a commit to select, click again to open; wheel scrolls the list without moving the selection
+(the arrows bring the view back to it).
 In the diff — as in review: click to place the cursor, click on `┈` to reveal the next
 50 lines, drag with the left button to select (inside a line — text, across lines — whole
 lines), then `⌘c`; `Shift` is only needed for kitty's own terminal selection over the
