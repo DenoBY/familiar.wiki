@@ -57,8 +57,9 @@ it becomes an editor — see [Editing in place](#editing-in-place).
   code was cut after the last line of the file). To see what exactly changed within a
   line, switch back to the unified view. Jumps, comments, copying and search work as in
   the diff, and the cursor stays on the same line when you switch.
-- **Edit in place** (`i`) — fix the code right in the final view, with undo, selection
-  and autosave; nothing to switch to — see [Editing in place](#editing-in-place).
+- **Edit in place** (`i`) — fix the code right in the final view, with undo, selection,
+  autosave and autocomplete from the language server; nothing to switch to — see
+  [Editing in place](#editing-in-place).
 - **A change map on the scrollbar** to the right of the diff — colored ticks show where the
   edits are (green — added, blue — modified, red — deleted), so you can see where to scroll.
 - **Jump between changes** (`[` / `]`) — across edit blocks within the diff (in both modes).
@@ -143,6 +144,50 @@ Editing is review-only: a commit in [log](Log) and Find in Files stay read-only.
 outside the repository (a go-to-definition target in the stdlib, say) is read-only too,
 and so are binary, non-UTF-8 and CRLF files and files over 400 KB — `i` says why, and `e`
 opens them in your editor.
+
+### Autocomplete
+
+<!-- SCREENSHOT img/review-complete.png
+  Стенд/Запуск: как выше
+  Клавиши:  Cmd+Shift+R → sundial/app.py → Tab в дифф → v (final-вид) → ↓×4 → i (правка встаёт на
+            строку 11 `parser.add_argument('latitude'…`) → End → Enter → набрать `parser.add`
+            (подождать ответ pyright)
+  В кадре:  список `add_argument…` под словом, выбранная строка синим, футер `[complete]`
+  Требуется: familiar lsp install python
+-->
+![review — autocomplete in the editor](img/review-complete.png)
+
+The editor completes from the same [language servers](#go-to-definition) as
+go-to-definition. A list opens under the word once you have typed two letters of a name,
+and at once after a trigger character of the server — `.` in Python, `->`, `::`, `$` and
+`\` in PHP; `⌃Space` opens it by hand (`⌥Esc` does the same, in case macOS takes `⌃Space`
+to switch the input source). The list follows your typing without asking the server
+again, in the order JetBrains IDEs use: the case of the first letter counts (`Use` is
+the class `User`, not the function `use_soap_error_handler`), what is already in scope
+comes before auto-imports, items you picked recently and names used in the file go first,
+prefixes and camel humps (`gTF` finds `getTextField`) before scattered letters. Matched
+letters are bold, the type or module is dimmed on the right. `↑` / `↓` pick, `Enter` or `Tab` insert,
+`Esc` closes the list — the second `Esc` leaves the editor as usual.
+
+The list stays compact, as in JetBrains IDEs: name, parameters and type. `⌃Space` with
+the list open shows the documentation of the selected item beside it — signature and
+description, on the right or on the left, wherever there is room — and hides it again.
+What an item inserts is up to the server, and review
+applies all of it as one edit that a single `⌘z` takes back:
+
+- **auto-import** — picking a class that is not imported yet adds its `use` / `import` line
+  at the top of the file;
+- **arguments as placeholders** — `where(column, value)` comes with `column` selected: type
+  over it, `Tab` moves to `value`, and `Tab` after the last one puts the caret after the
+  call (`⇧Tab` goes back, `Esc` stops);
+- **the signature** — inside a call a line above the code shows the parameters, with the
+  one being typed underlined; it follows `,` and the arrows and hides when you leave the
+  call or press `Esc`.
+
+The server answers in the background, so typing never waits for it. While it is still
+starting or indexing, and for files it does not know (`.txt`, config files), the list offers
+names from the file itself. No server installed for the language — the list is just these
+words; `familiar lsp install <language>` brings the rest.
 
 ## The whole work of a branch
 
@@ -418,7 +463,10 @@ terminal config enabled, `Shift` goes to the tree marks, not to kitty's own sele
 | `⌘a` · `⌘c` · `⌘x` | select all · copy · cut (without a selection — the whole line) |
 | `⌘s` | save and keep editing |
 | `⌘f` | search; `Enter` selects the match |
-| `Esc` | drop the selection; then save and leave |
+| `⌃Space` (or `⌥Esc`) | open the completion list; with the list open — show / hide the documentation |
+| `↑` `↓`, `PgUp` `PgDn` · `Enter` / `Tab` | in the list: pick · insert |
+| `Tab` / `⇧Tab` | after inserting a function: next / previous argument |
+| `Esc` | close the list, then the signature; drop the selection; then save and leave |
 
 **While typing** (comment / filter / search / find)
 
