@@ -34,7 +34,8 @@ next press will reveal (`Enter to expand` when what's left fits in one step):
 ![review — hunks-only view](img/review-hunks.png)
 
 Plus a third view (`v`) — **final code**, the way an IDE shows it: the whole file with no
-`+`/`−` signs and no removed lines; edits are marked in the gutter.
+`+`/`−` signs and no removed lines; edits are marked in the gutter. Press `i` there and
+it becomes an editor — see [Editing in place](#editing-in-place).
 
 ## What it can do
 
@@ -56,6 +57,8 @@ Plus a third view (`v`) — **final code**, the way an IDE shows it: the whole f
   code was cut after the last line of the file). To see what exactly changed within a
   line, switch back to the unified view. Jumps, comments, copying and search work as in
   the diff, and the cursor stays on the same line when you switch.
+- **Edit in place** (`i`) — fix the code right in the final view, with undo, selection
+  and autosave; nothing to switch to — see [Editing in place](#editing-in-place).
 - **A change map on the scrollbar** to the right of the diff — colored ticks show where the
   edits are (green — added, blue — modified, red — deleted), so you can see where to scroll.
 - **Jump between changes** (`[` / `]`) — across edit blocks within the diff (in both modes).
@@ -103,6 +106,43 @@ Plus a third view (`v`) — **final code**, the way an IDE shows it: the whole f
 The project folder and git root are determined from the `cwd` of the window the hotkey
 was pressed in. If that folder is not a repository but holds several, review shows them
 all — see [Several repositories in one folder](#several-repositories-in-one-folder).
+
+## Editing in place
+
+<!-- SCREENSHOT img/review-edit.png
+  Стенд/Запуск: как выше
+  Клавиши:  Cmd+Shift+R → sundial/core.py → v (final-вид) → → в дифф → ↓ до строки 31
+            (`if cos_ha < -1.0 …`) → i → набрать `# the sun never crosses the horizon` → Enter
+  В кадре:  шапка `● modified`, футер `[edit]`, зелёный маркер новой строки 31, каретка на `if`
+-->
+![review — editing in the final view](img/review-edit.png)
+
+The final view doubles as an editor. Press `i` in the diff (in the tree it starts at the
+top visible line); from the unified diff `i` switches to the final view first and keeps
+the line. A thin blinking caret appears between the characters, as in an IDE, the footer
+turns into `[edit]`, and typing goes into the file —
+letters of any layout are text now, not commands. The rest of the view stays: syntax
+highlighting, the gutter markers and the change map follow each keystroke, ⌥-click still
+goes to a definition (on code you have not saved, too), and `⌘f` still searches —
+`Enter` on a match puts the caret on it and selects it.
+
+Saving is automatic. `Esc` writes the file and returns to the normal final view, and so
+does leaving the file — a click in the tree, `⌃o`, ⌥-click into another file, `⌘⇧f` — or
+quitting with `⌃c` / `⌘w`. `⌘s` saves without leaving. Before writing, review checks the
+file on disk: if it changed since you started (Claude is still at work), you are asked
+instead of it being overwritten — `y` overwrites, `d` discards your edit (it goes to the
+clipboard) and shows the file from disk, any other key keeps you editing.
+
+While editing, a click on a block's `»` marker reverts that block in the editor, not on
+disk — it is an ordinary edit, and `⌘z` brings it back. Comments stay with their lines
+when you insert or delete lines above them. After saving, the tree is rescanned: a file
+you edited back to its committed version drops out of the tree but stays on screen, and a
+file you reached with go-to-definition and changed shows up in it.
+
+Editing is review-only: a commit in [log](Log) and Find in Files stay read-only. A file
+outside the repository (a go-to-definition target in the stdlib, say) is read-only too,
+and so are binary, non-UTF-8 and CRLF files and files over 400 KB — `i` says why, and `e`
+opens them in your editor.
 
 ## The whole work of a branch
 
@@ -174,7 +214,8 @@ go-to-definition starts a language server per repository, lazily.
 ⌥-click a symbol in the diff — or select a word and press `d` — to jump to where
 it is defined. The jump happens **inside the viewer** with a back stack (`⌃o` to
 return): a definition in a changed file opens its diff, a definition in an
-unchanged file opens read-only. When a symbol has several definitions a picker
+unchanged file opens as the file itself (no comments or staging there, but `i`
+edits it). When a symbol has several definitions a picker
 lists them (`1`–`9` or click to choose); `Esc` or a click outside the list
 closes it, and a digit with no candidate behind it leaves it open.
 
@@ -248,7 +289,7 @@ sets responsive. `e` opens the editor at the match, `⌘c` / `⌘⇧c` copy the 
 or a `@path#L42` reference for a Claude prompt. `Enter` on a match opens the
 file through review's own navigation: a changed file lands in its diff with
 the full review toolset (comments, staging, go to definition), any other
-opens read-only like go-to-definition, and `⌃o` goes back. `Cmd+Shift+F`
+opens as a plain file like go-to-definition, and `⌃o` goes back. `Cmd+Shift+F`
 inside the mode reopens the query line with the current query — searching
 for the next thing takes the same shortcut that started the search. `Esc`
 returns to the review exactly where you left it; the search pane itself is
@@ -357,6 +398,27 @@ terminal config enabled, `Shift` goes to the tree marks, not to kitty's own sele
 | `[` / `]` | previous / next change — shown with context, focus moves into the diff |
 | `d` | go to the definition of the selected word (also ⌥-click a symbol) |
 | `⌃o` | back after a go-to-definition jump |
+| `i` | edit the file right here — see [Editing in place](#editing-in-place) |
+
+**Edit mode** (`i`; `Esc` — save and back)
+
+| Key | Action |
+|---|---|
+| any text, `⌘v` | typed / pasted into the file |
+| `←` `→` `↑` `↓`, `PgUp` `PgDn` | move the caret |
+| `⌥←` / `⌥→` | by words |
+| `Home` / `End`, `⌘←` / `⌘→` | to the line start (first press — to the code, second — to column 0) / end |
+| `⌘↑` / `⌘↓` | to the start / end of the file |
+| `⇧` + a move | select; with the mouse — drag, double-click selects a word |
+| `Enter` | new line, keeping the indent |
+| `Tab` / `⇧Tab` | indent / outdent (every selected line) |
+| `Backspace` / `Delete` | erase before / after the caret |
+| `⌥⌫` / `⌘⌫` | erase the word before the caret / to the line start |
+| `⌘z` / `⌘⇧z` | undo / redo |
+| `⌘a` · `⌘c` · `⌘x` | select all · copy · cut (without a selection — the whole line) |
+| `⌘s` | save and keep editing |
+| `⌘f` | search; `Enter` selects the match |
+| `Esc` | drop the selection; then save and leave |
 
 **While typing** (comment / filter / search / find)
 
