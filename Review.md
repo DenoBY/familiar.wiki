@@ -193,18 +193,20 @@ words; `familiar lsp install <language>` brings the rest.
 
 By default review shows the working tree: what is not committed yet. Press `b` and
 it compares against the branch you diverged from instead — everything the branch
-has done, committed and uncommitted alike, as one diff:
+has done, committed and uncommitted alike, as one diff. Here `web` is on
+`feature/moon-widget`: `main.ts` and `moon.ts` come from the branch's commits,
+`styles.css` is not committed yet, and all three sit in one list:
 
-```
- ~/Projects/yr · 2 repos · vs master (4)
-▾ api  feature/discounts  3 files  +3 −1
-  ▾ src  2
-      app.ts                         +1 −1     ← committed in the branch
-      discount.ts                       +1     ← committed in the branch
-    README.md                           +1     ← not committed yet
-▾ web  master  1 file  +1
-    README.md                           +1
-```
+<!-- SCREENSHOT img/review-branch.png
+  Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
+  Запуск:   CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude /Applications/kitty.app/Contents/MacOS/kitty --detach -d /tmp/familiar-demo/workspace
+  Окно:     150×45 ячеек, тема ghostty
+  Клавиши:  Cmd+Shift+R → `b` (vs branch) → ↓ до web/src/main.ts → `a` до режима «весь файл»
+  В кадре:  шапка «3 repos · vs main»; api и infra на main — их рабочее дерево;
+            web на feature/moon-widget — main.ts и moon.ts из коммитов ветки,
+            styles.css незакоммичен; справа main.ts с двумя добавленными строками
+-->
+![review — the whole work of a branch compared against main](img/review-branch.png)
 
 The base is whatever `origin/HEAD` points at, otherwise the first of
 `main`, `master`, `develop` that exists; the comparison starts at the point the
@@ -222,24 +224,25 @@ would be touched. `b` switches back.
 
 ## Several repositories in one folder
 
-Open review from a folder that holds independent repositories — `~/Projects/yr` with
+Open review from a folder that holds independent repositories — say `~/work` with
 `api`, `web` and `infra` inside — and all of them show up in one tree. Repositories are
 the top level: each row carries its branch, how many files changed and the total
 `+N −M`; a repository with nothing to show gets no row at all.
 
-```
-▾ api    main       3 files  +34 −7
-    src/routes.ts                +12 −3
-    src/db.ts                    +22 −4
-  ▸ Unversioned Files  1 file
-▾ web    feat/cart  1 file   +8  −1
-    app/page.tsx                 +8  −1
-```
+<!-- SCREENSHOT img/review-repos.png
+  Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
+  Запуск:   CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude /Applications/kitty.app/Contents/MacOS/kitty --detach -d /tmp/familiar-demo/workspace
+  Окно:     150×45 ячеек, тема ghostty
+  Клавиши:  Cmd+Shift+R → ↓ на api/sundial/core.py
+  В кадре:  три строки репозиториев (api main, infra main, web feature/moon-widget)
+            со счётчиками файлов и +N −M; Unversioned Files у api; справа hunk'и core.py
+-->
+![review — three repositories in one tree](img/review-repos.png)
 
 Everything below the repository row belongs to that repository. `+` stages, `-` reverts
 and the diff reads exactly the repository the file came from, so two files with the same
 relative path in different repositories never mix — their marks and comments stay apart
-too. Copied mentions carry the prefix (`@api/src/routes.ts`), which is what Claude Code
+too. Copied mentions carry the prefix (`@api/sundial/core.py`), which is what Claude Code
 needs to open them from the folder you launched the kitten in.
 
 `R` focuses one repository: pick it by the key next to it — digits first, then letters

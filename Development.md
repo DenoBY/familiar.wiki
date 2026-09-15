@@ -63,7 +63,8 @@ what was installed is left in place as "the user's own".
 
 Every screenshot in this wiki is taken on a reproducible **demo stand** — a
 generated git repo with photogenic history and uncommitted changes (for
-`review` and `log`) plus a fake Claude Code storage with live sessions and a
+`review` and `log`), a folder of three independent repositories (for their
+multi-repository mode) plus a fake Claude Code storage with live sessions and a
 rich transcript (for `session`). Regenerate it any time the UI changes and
 retake the shots:
 

@@ -65,14 +65,15 @@ them — see [Several repositories in one folder](#several-repositories-in-one-f
 Opened from a folder of independent repositories, log merges their commits into one feed
 ordered by time. The repository name and the age of the commit get their own columns:
 
-```
-~/Projects/yr · 3 repos · current branches (137+)
-
-  api    b66aeda   1h  pin formula to v0.33.0
-  web    3f1c2d9   4h  fix cart total rounding
-  api    5c1b63e   1d  go-to-definition via LSP
-  infra  aa71e08   1d  bump runner to macos-15
-```
+<!-- SCREENSHOT img/log-repos.png
+  Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
+  Запуск:   CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude /Applications/kitty.app/Contents/MacOS/kitty --detach -d /tmp/familiar-demo/workspace
+  Окно:     150×45 ячеек, тема ghostty
+  Клавиши:  Cmd+Shift+L
+  В кадре:  шапка «3 repos · current branches»; колонки репозитория и возраста,
+            коммиты web/infra/api вперемешку по времени; графа веток нет
+-->
+![log — commits of three repositories in one feed](img/log-repos.png)
 
 Scrolling down only ever appends — a repository read up to some date cannot slip older
 commits into what you have already passed. The filter (`/`) matches the repository name

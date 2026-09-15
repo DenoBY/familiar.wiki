@@ -177,18 +177,20 @@ camelCase (`gTF` находит `getTextField`) — выше разбросан�
 
 По умолчанию review показывает рабочее дерево — то, что ещё не закоммичено.
 Нажмите `b`, и сравнение пойдёт с веткой, от которой вы отошли: всё, что сделано
-в ветке, закоммиченное и нет, одним диффом:
+в ветке, закоммиченное и нет, одним диффом. Здесь `web` стоит на
+`feature/moon-widget`: `main.ts` и `moon.ts` пришли из коммитов ветки, `styles.css`
+ещё не закоммичен, и все три — в одном списке:
 
-```
- ~/Projects/yr · 2 repos · vs master (4)
-▾ api  feature/discounts  3 files  +3 −1
-  ▾ src  2
-      app.ts                         +1 −1     ← закоммичено в ветке
-      discount.ts                       +1     ← закоммичено в ветке
-    README.md                           +1     ← ещё не закоммичено
-▾ web  master  1 file  +1
-    README.md                           +1
-```
+<!-- SCREENSHOT img/review-branch.png
+  Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
+  Запуск:   CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude /Applications/kitty.app/Contents/MacOS/kitty --detach -d /tmp/familiar-demo/workspace
+  Окно:     150×45 ячеек, тема ghostty
+  Клавиши:  Cmd+Shift+R → `b` (vs branch) → ↓ до web/src/main.ts → `a` до режима «весь файл»
+  В кадре:  шапка «3 repos · vs main»; api и infra на main — их рабочее дерево;
+            web на feature/moon-widget — main.ts и moon.ts из коммитов ветки,
+            styles.css незакоммичен; справа main.ts с двумя добавленными строками
+-->
+![review — вся работа ветки в сравнении с main](img/review-branch.png)
 
 База — то, на что указывает `origin/HEAD`, иначе первая существующая из
 `main`, `master`, `develop`; сравнение идёт от точки расхождения
@@ -205,24 +207,25 @@ camelCase (`gTF` находит `getTextField`) — выше разбросан�
 
 ## Несколько репозиториев в одной папке
 
-Откройте review из папки с независимыми репозиториями — `~/Projects/yr`, внутри `api`,
+Откройте review из папки с независимыми репозиториями — скажем, `~/work`, внутри `api`,
 `web` и `infra` — и все они окажутся в одном дереве. Репозитории — верхний уровень: в
 строке каждого своя ветка, число изменённых файлов и суммарные `+N −M`; репозиторий,
 которому нечего показать, строки не занимает.
 
-```
-▾ api    main       3 files  +34 −7
-    src/routes.ts                +12 −3
-    src/db.ts                    +22 −4
-  ▸ Unversioned Files  1 file
-▾ web    feat/cart  1 file   +8  −1
-    app/page.tsx                 +8  −1
-```
+<!-- SCREENSHOT img/review-repos.png
+  Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
+  Запуск:   CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude /Applications/kitty.app/Contents/MacOS/kitty --detach -d /tmp/familiar-demo/workspace
+  Окно:     150×45 ячеек, тема ghostty
+  Клавиши:  Cmd+Shift+R → ↓ на api/sundial/core.py
+  В кадре:  три строки репозиториев (api main, infra main, web feature/moon-widget)
+            со счётчиками файлов и +N −M; Unversioned Files у api; справа hunk'и core.py
+-->
+![review — три репозитория в одном дереве](img/review-repos.png)
 
 Всё под строкой репозитория принадлежит ему. `+` индексирует, `-` откатывает, а дифф
 читает ровно тот репозиторий, откуда файл, — поэтому два файла с одинаковым
 относительным путём в разных репозиториях не смешиваются, как и их метки с
-комментариями. Скопированные ссылки несут префикс (`@api/src/routes.ts`): именно по нему
+комментариями. Скопированные ссылки несут префикс (`@api/sundial/core.py`): именно по нему
 Claude Code откроет файл из папки, в которой запущен кит.
 
 `R` наводит фокус на один репозиторий: нажмите клавишу напротив него — сначала цифры,

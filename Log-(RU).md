@@ -56,14 +56,15 @@ Kitten для [kitty](https://sw.kovidgoyal.net/kitty/): оверлей прос
 Открытый из папки с независимыми репозиториями, log сливает их коммиты в одну ленту по
 времени. Имя репозитория и возраст коммита занимают свои колонки:
 
-```
-~/Projects/yr · 3 repos · current branches (137+)
-
-  api    b66aeda   1h  pin formula to v0.33.0
-  web    3f1c2d9   4h  fix cart total rounding
-  api    5c1b63e   1d  go-to-definition via LSP
-  infra  aa71e08   1d  bump runner to macos-15
-```
+<!-- SCREENSHOT img/log-repos.png
+  Стенд:    python3 tools/demo_stand.py --dir /tmp/familiar-demo
+  Запуск:   CLAUDE_CONFIG_DIR=/tmp/familiar-demo/claude /Applications/kitty.app/Contents/MacOS/kitty --detach -d /tmp/familiar-demo/workspace
+  Окно:     150×45 ячеек, тема ghostty
+  Клавиши:  Cmd+Shift+L
+  В кадре:  шапка «3 repos · current branches»; колонки репозитория и возраста,
+            коммиты web/infra/api вперемешку по времени; графа веток нет
+-->
+![log — коммиты трёх репозиториев в одной ленте](img/log-repos.png)
 
 Докрутка вниз только удлиняет список — репозиторий, прочитанный до какой-то даты, не
 подсунет более старые коммиты в уже пройденное. Фильтр (`/`) ищет и по имени
